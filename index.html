@@ -35,7 +35,7 @@
   --spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 400 18px/1.65 var(--body);
@@ -181,8 +181,6 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
 .intro .pow { position: absolute; left: 50%; top: 50%; font: 900 clamp(64px, 14vw, 180px)/1 var(--display); letter-spacing: -0.05em; transform: translate(-50%, -50%) scale(.6); opacity: 0; color: var(--ink); white-space: nowrap; }
 .intro .skip { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); z-index: 2; }
 .intro .whoosh { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -120px 0 0 -170px; opacity: 0; }
-.page-in { animation: zoomout 1s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes zoomout { from { transform: scale(1.15); filter: blur(6px); opacity: .2; } to { transform: none; filter: none; opacity: 1; } }
 
 /* responsive */
 @media (max-width: 860px) {
@@ -550,7 +548,7 @@ const intro = $('#intro'), main = $('#top');
 let seen = false; try { seen = sessionStorage.getItem('je-intro') === '1'; } catch {}
 const finish = () => {
   if (intro.hidden) return; intro.hidden = true; document.documentElement.style.overflow = '';
-  main.classList.add('page-in'); try { sessionStorage.setItem('je-intro', '1'); } catch {}
+  try { sessionStorage.setItem('je-intro', '1'); } catch {}
 };
 if (seen || RM || !intro.animate || new URLSearchParams(location.search).has('nointro')) { intro.hidden = true; }
 else {
