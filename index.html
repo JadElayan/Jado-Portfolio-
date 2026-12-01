@@ -100,6 +100,19 @@ p { margin: 0; }
 .hl li::marker { color: #b9b6ab; }
 .hl li b { color: var(--ink); font-weight: 600; }
 .top-hl { margin-top: 48px; }
+/* Results: a slow amber ring and a warm glow so outcomes stand out */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.project .hl { position: relative; border: 2px solid transparent; padding: 22px 26px 24px;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              conic-gradient(from var(--ang), #f2a24b, #fde2b8 22%, #e7743a 48%, #fde2b8 74%, #f2a24b) border-box;
+  box-shadow: 0 20px 50px -18px rgba(231,116,58,.45); animation: ring 7s linear infinite; }
+.project .hl::before { content: ""; position: absolute; inset: -12px; border-radius: 30px; z-index: -1; pointer-events: none;
+  background: conic-gradient(from var(--ang), rgba(242,162,75,.55), rgba(242,162,75,0) 28%, rgba(231,116,58,.45) 52%, rgba(231,116,58,0) 78%, rgba(242,162,75,.55));
+  filter: blur(24px); animation: ring 7s linear infinite; }
+.project .hl h4 { color: #c2582a; }
+.project .hl h4::before { background: #e7743a; box-shadow: 0 0 0 4px rgba(231,116,58,.18); }
+@keyframes ring { to { --ang: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .project .hl, .project .hl::before { animation: none; } }
 
 /* experience */
 .exp { margin-top: 20px; display: grid; grid-template-columns: 240px minmax(0, 1fr); border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
@@ -486,6 +499,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
       <div class="acts"><a class="btn dark" href="https://seeded.careers" target="_blank" rel="noopener">seeded.careers ↗</a></div>
     </div>
     <div class="viewer" data-media='[
+      {"v":"assets/video/seeded-trailer.mp4","p":"assets/video/seeded-trailer-poster.jpg","c":"Trailer","audio":1},
       {"v":"assets/video/seeded.mp4","p":"assets/video/seeded-poster.jpg","c":"seeded.careers"},
       {"i":"assets/img/seeded-jobs.webp","c":"Tiered matches","light":1},
       {"i":"assets/img/seeded-intake.webp","c":"Experience Excavation: one question at a time","light":1},
