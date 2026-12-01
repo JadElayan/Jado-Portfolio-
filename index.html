@@ -101,6 +101,16 @@ p { margin: 0; }
 .hl li b { color: var(--ink); font-weight: 600; }
 .top-hl { margin-top: 48px; }
 
+/* experience */
+.exp { margin-top: 20px; display: grid; grid-template-columns: 240px minmax(0, 1fr); border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.exp-brand { background: #121c45; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 28px/1 var(--display); letter-spacing: -0.01em; padding: 28px; }
+.exp-body { padding: 26px 30px 28px; display: grid; gap: 10px; min-width: 0; }
+.exp-body h3 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.exp-body h3 span { color: var(--muted); font-weight: 600; }
+.exp-sum { color: var(--ink-2); font-size: 18px; max-width: 46rem; }
+.exp-body ul { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); font-size: 17px; }
+.exp-body ul b { color: var(--ink); font-weight: 600; }
+@media (max-width: 700px) { .exp { grid-template-columns: minmax(0, 1fr); } .exp-brand { padding: 22px; justify-content: flex-start; } }
 /* work */
 .sec-head { margin: 120px 0 8px; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
 .sec-head h2 { font-size: clamp(40px, 6vw, 64px); font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
@@ -289,6 +299,21 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     </ul>
   </aside>
 
+  <section class="exp" aria-label="Experience">
+    <div class="exp-brand"><svg viewBox="0 0 48 32" width="44" height="30" aria-hidden="true"><path d="M4 22 A20 20 0 0 1 44 22 Z" fill="#fff"/><rect x="4" y="25" width="40" height="4" rx="2" fill="#fff"/></svg><span>conviction</span></div>
+    <div class="exp-body">
+      <div class="label">Experience · now</div>
+      <h3>Campus Ambassador, Conviction <span>(YC-backed)</span></h3>
+      <p class="exp-sum">Conviction lets people build, backtest and deploy trading strategies with AI. At UC Irvine I run its growth, which in practice makes me a growth intern.</p>
+      <ul>
+        <li><b>Content:</b> 7 posts a week across X, Instagram and TikTok, showing real strategies, backtests and paper trades.</li>
+        <li><b>Product:</b> I build and backtest new strategies every week so the content shows the product doing real work.</li>
+        <li><b>Growth:</b> I drive referred signups and bring Conviction to student clubs and investment societies.</li>
+        <li><b>Events and feedback:</b> I plan campus events like workshops and paper-trading competitions, and send a weekly report with results and product feedback.</li>
+      </ul>
+    </div>
+  </section>
+
   <div class="sec-head" id="work">
     <h2>Selected work</h2>
     <p>Videos play on their own. Tap a thumbnail to see more.</p>
@@ -425,18 +450,19 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     </ul></aside>
     <div class="p-head">
       <div><div class="label">Game · multiplayer · solo build</div><h3>Hollowbound</h3>
-      <p class="sum">A Souls-inspired co-op roguelike you play in the browser. Pick a class, gather in Willowmere, and fight bosses that each get their own entrance.</p></div>
+      <p class="sum">A Souls-inspired co-op dungeon crawler you play in the browser. Four classes, three expeditions and six bosses, each with its own cinematic entrance and finisher.</p></div>
       <div class="acts"><a class="btn dark" href="https://hollowbound.onrender.com" target="_blank" rel="noopener">Play it ↗</a></div>
     </div>
     <div class="viewer" data-media='[
-      {"v":"assets/video/hollowbound-trailer-full.mp4","p":"assets/video/hollowbound-trailer-full-poster.jpg","c":"Trailer · four classes, three expeditions, six guardians","audio":1},
-      {"i":"assets/img/hb-aurelion.webp","c":"Aurelion, the final boss"},
-      {"i":"assets/img/hb-ysveth-boss.webp","c":"Ysveth, the ice dragon"},
-      {"i":"assets/img/hb-wolf.webp","c":"The frost wolf of the Frozen Abyss"},
-      {"i":"assets/img/hb-gurgoth.webp","c":"Gurgoth"},
+      {"v":"assets/video/hollowbound-official.mp4","p":"assets/video/hollowbound-official-poster.jpg","c":"Official trailer · six bosses, three expeditions","audio":1},
+      {"v":"assets/video/hollowbound-trailer-full.mp4","p":"assets/video/hollowbound-trailer-full-poster.jpg","c":"Extended cut · all four classes","audio":1},
+      {"i":"assets/img/hb-aurelion.webp","c":"Aurelion, the Unsetting King · final boss"},
+      {"i":"assets/img/hb-ysveth-boss.webp","c":"Ysveth, the Rime Wyvern"},
+      {"i":"assets/img/hb-malachar.webp","c":"Malachar, the Ashen Wyrm"},
+      {"i":"assets/img/hb-wolf.webp","c":"Hrimfang, the Crystal Wolf"},
+      {"i":"assets/img/hb-gurgoth.webp","c":"Gurgoth, the Gorged"},
       {"i":"assets/img/hb-gameplay.webp","c":"Co-op combat, playing as the Sorcerer"},
       {"i":"assets/img/hb-classes.webp","c":"Choose your class"},
-      {"i":"assets/img/hb-cover.webp","c":"Hollowbound: a co-op RPG"},
       {"i":"assets/img/hb-hub.webp","c":"Willowmere, the shared village"}]'></div>
     <div class="p-body">
       <ul class="built">
