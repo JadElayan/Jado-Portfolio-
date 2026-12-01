@@ -11,24 +11,23 @@
 <meta property="og:image" content="assets/img/jad-portrait.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23d4e157%22/%3E%3C/svg%3E">
 <style>
-/* Layout: one calm white column (max 1120px). Dark rounded video stages carry the color; Google hues appear only as small dots. Single light look by request. */
+/* Court & Coast: warm paper, ink type, one tennis-ball accent, thin court/swell lines in sea, clay, sage. One calm column; dark video stages carry the color. Single light look by request. */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --soft: #f6f7f8;
-  --line: #e6e8eb;
-  --ink: #111214;
-  --ink-2: #3c4043;
-  --muted: #6b7075;
+  --bg: #fbfaf7;
+  --soft: #f2f1ec;
+  --line: #e3e1d9;
+  --ink: #131416;
+  --ink-2: #3d3f43;
+  --muted: #6c6e71;
+  --card: #ffffff;
   --stage: #0c0d0f;
-  --hl-bg: #fdf6e3;
-  --hl-line: #f1e2b3;
-  --g-blue: #4285f4; --g-red: #ea4335; --g-yellow: #fbbc04; --g-green: #34a853;
+  --sea: #3b6e8f; --clay: #c2643f; --sage: #6e8b6b; --sand: #c9b98f;
   --ball: #d4e157;
-  --display: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --display: "Inter Tight", "Inter", "Segoe UI", system-ui, sans-serif;
   --body: "Inter", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --r: 22px;
@@ -46,7 +45,7 @@ body {
 img, video { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--g-blue); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; border-radius: 6px; }
 h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.025em; text-wrap: balance; }
 p { margin: 0; }
 .wrap { max-width: 1180px; margin: 0 auto; padding-block: 84px 40px; }
@@ -54,12 +53,14 @@ p { margin: 0; }
 .dots { display: inline-flex; gap: 5px; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; }
 
+/* background: faint court grid + swell lines */
+.bg-lines { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 /* nav */
 .nav {
   position: fixed; z-index: 40; left: 50%; transform: translateX(-50%);
   top: calc(env(safe-area-inset-top, 0px) + 14px);
   display: flex; align-items: center; gap: 2px; padding: 6px;
-  background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(251,250,247,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 24px rgba(17,18,20,.08);
 }
 .nav a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 999px; transition: background .2s; }
@@ -83,19 +84,20 @@ p { margin: 0; }
 @keyframes spin { from { transform: rotate(0) scale(1.25); } to { transform: rotate(360deg) scale(1); } }
 .hero .lede { font-size: clamp(19px, 2.1vw, 24px); line-height: 1.5; color: var(--ink-2); max-width: 38rem; margin-top: 26px; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; text-decoration: none; font-weight: 600; font-size: 15px; cursor: pointer; transition: transform .35s var(--spring), background .2s, border-color .2s; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); text-decoration: none; font-weight: 600; font-size: 15px; cursor: pointer; transition: transform .35s var(--spring), background .2s, border-color .2s; }
 .btn:hover { transform: translateY(-2px); background: var(--soft); }
 .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btn.dark:hover { background: #2a2c30; }
-.rec { width: 8px; height: 8px; border-radius: 50%; background: var(--g-red); animation: blink 1.2s infinite; }
+.rec { width: 8px; height: 8px; border-radius: 50%; background: var(--clay); animation: blink 1.2s infinite; }
 @keyframes blink { 50% { opacity: .2; } }
 
-/* highlights callout, Notion style */
-.hl { background: var(--hl-bg); border: 1px solid var(--hl-line); border-radius: 18px; padding: 20px 24px 20px 22px; }
-.hl h4 { margin: 0 0 8px; font: 700 16px/1.3 var(--display); display: flex; align-items: center; gap: 8px; color: var(--ink); }
-.hl h4 span { color: #c99400; font-size: 18px; }
-.hl ul { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+/* results box */
+.hl { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; }
+.hl h4 { margin: 0 0 10px; font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.hl h4::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ball); box-shadow: inset -2px -2px 0 rgba(0,0,0,.12); }
+.hl ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
 .hl li { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.hl li::marker { color: #b9b6ab; }
 .hl li b { color: var(--ink); font-weight: 600; }
 .top-hl { margin-top: 48px; }
 
@@ -158,7 +160,8 @@ p { margin: 0; }
 .about .bio p + p { margin-top: 14px; font-size: 18px; color: var(--ink-2); }
 .offclock ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
 .offclock li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
-.offclock li i { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; font-style: normal; color: #fff; font-size: 15px; }
+.offclock li i { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; font-style: normal; color: #fff; font-size: 15px; background: var(--ink); }
+.offclock li:nth-child(1) i { background: var(--sea); } .offclock li:nth-child(2) i { background: var(--clay); } .offclock li:nth-child(3) i { background: var(--sage); }
 .contact { margin-top: 20px; border-radius: 28px; background: var(--ink); color: #fff; padding: 40px; display: flex; justify-content: space-between; gap: 28px; flex-wrap: wrap; align-items: center; }
 .contact h3 { font-size: clamp(32px, 5vw, 54px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; max-width: 15ch; }
 .mail { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: rgba(255,255,255,.1); border-radius: 999px; padding: 6px 6px 6px 18px; }
@@ -170,7 +173,7 @@ p { margin: 0; }
 footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 /* tennis intro */
-.intro { position: fixed; inset: 0; z-index: 100; background: #fff; overflow: hidden; }
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: hidden; }
 .intro[hidden] { display: none !important; }
 .intro svg.court-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
 .intro .racket { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -60px 0 0 -320px; transform-origin: 50% 95%; transform: rotate(70deg); }
@@ -195,7 +198,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   body { font-size: 17px; }
   .wrap { padding-block: 84px 28px; }
   .nav a { padding: 9px 11px; font-size: 14px; }
-  .nav .home span:last-child { display: none; }
+  .nav .home { display: none; }
   .stage { border-radius: 16px; }
   .hero h1 { font-size: 50px; }
   .name-row { flex-wrap: nowrap; gap: 10px; }
@@ -221,7 +224,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <svg class="court-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#eef0f2" stroke-width=".4"><rect x="8" y="10" width="84" height="80"/><line x1="8" y1="50" x2="92" y2="50"/><line x1="50" y1="25" x2="50" y2="75"/><line x1="8" y1="25" x2="92" y2="25"/><line x1="8" y1="75" x2="92" y2="75"/></g></svg>
+  <svg class="court-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#e8e5dc" stroke-width=".4"><rect x="8" y="10" width="84" height="80"/><line x1="8" y1="50" x2="92" y2="50"/><line x1="50" y1="25" x2="50" y2="75"/><line x1="8" y1="25" x2="92" y2="25"/><line x1="8" y1="75" x2="92" y2="75"/></g></svg>
   <svg class="racket" id="racket" viewBox="0 0 200 200">
     <ellipse cx="100" cy="62" rx="44" ry="56" fill="none" stroke="#111214" stroke-width="9"/>
     <g stroke="#9aa0a6" stroke-width="1.6">
@@ -229,7 +232,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
       <line x1="58" y1="38" x2="142" y2="38"/><line x1="56" y1="54" x2="144" y2="54"/><line x1="56" y1="70" x2="144" y2="70"/><line x1="58" y1="86" x2="142" y2="86"/><line x1="66" y1="101" x2="134" y2="101"/>
     </g>
     <path d="M88 116 L96 150 L104 150 L112 116" fill="#111214"/>
-    <rect x="93" y="148" width="14" height="46" rx="6" fill="#ea4335"/>
+    <rect x="93" y="148" width="14" height="46" rx="6" fill="#c2643f"/>
   </svg>
   <svg class="whoosh" id="whoosh" viewBox="0 0 220 220"><g stroke="#111214" stroke-width="5" stroke-linecap="round"><line x1="110" y1="12" x2="110" y2="40"/><line x1="180" y1="40" x2="162" y2="58"/><line x1="208" y1="110" x2="180" y2="110"/><line x1="40" y1="40" x2="58" y2="58"/><line x1="12" y1="110" x2="40" y2="110"/></g></svg>
   <div class="iball" id="iball"></div>
@@ -237,8 +240,19 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   <button class="btn skip" id="skip">Skip intro</button>
 </div>
 
+<svg class="bg-lines" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1440 900">
+  <defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ebe8df" stroke-width="1"/></pattern></defs>
+  <rect width="1440" height="900" fill="url(#grid)" opacity=".55"/>
+  <g fill="none" stroke-width="1.4" stroke-linecap="round" opacity=".55">
+    <path d="M-40 640 C 300 520, 520 760, 820 600 S 1260 420, 1500 520" stroke="#3b6e8f"/>
+    <path d="M-40 700 C 260 620, 560 820, 860 660 S 1240 520, 1500 600" stroke="#3b6e8f" opacity=".5"/>
+    <path d="M1100 -40 C 1040 200, 1280 360, 1200 940" stroke="#c2643f"/>
+    <path d="M-40 160 C 380 240, 760 60, 1500 200" stroke="#6e8b6b"/>
+    <circle cx="1180" cy="170" r="120" stroke="#c9b98f"/>
+  </g>
+</svg>
 <nav class="nav" aria-label="Sections">
-  <a class="home" href="#top"><span class="dots" aria-hidden="true"><i style="background:var(--g-blue)"></i><i style="background:var(--g-red)"></i><i style="background:var(--g-yellow)"></i><i style="background:var(--g-green)"></i></span><span>Jad</span></a>
+  <a class="home" href="#top"><span>Jad Elayan</span></a>
   <a href="#work">Work</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
@@ -250,7 +264,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     <div class="name-row">
       <h1>Jad Elayan.</h1>
       <div class="doodles" aria-hidden="true">
-        <svg class="board" viewBox="0 0 60 200" width="40" height="132"><path d="M30 4 C 52 40, 54 150, 30 196 C 6 150, 8 40, 30 4 Z" fill="#4285f4"/><path d="M30 10 L30 190" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 120 C 22 116, 38 116, 46 120" stroke="#fbbc04" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        <svg class="board" viewBox="0 0 60 200" width="40" height="132"><path d="M30 4 C 52 40, 54 150, 30 196 C 6 150, 8 40, 30 4 Z" fill="#3b6e8f"/><path d="M30 10 L30 190" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 120 C 22 116, 38 116, 46 120" stroke="#d4e157" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
         <button class="tball" id="tball" aria-label="Tennis ball. Tap it."><svg viewBox="-30 -30 60 60" width="52" height="52"><circle r="28" fill="#d4e157"/><path d="M-21 -17 C -6 -6, -6 6, -21 17 M21 -17 C 6 -6, 6 6, 21 17" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></button>
       </div>
     </div>
@@ -264,7 +278,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   </section>
 
   <aside class="hl top-hl" aria-label="Highlights">
-    <h4><span aria-hidden="true">✦</span>Highlights</h4>
+    <h4>Highlights</h4>
     <ul>
       <li>Selected to present <b>Agent City</b> at the <b>OpenAI Student Collective Showcase</b></li>
       <li><b>1st place</b>, UCI hackathon sponsored by <b>OpenAI Codex</b>, with Pacer</li>
@@ -278,23 +292,23 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     <p>Videos play on their own. Tap a thumbnail to see more.</p>
   </div>
   <nav class="index" aria-label="Projects">
-    <a href="#agentcity"><i style="background:var(--g-blue)"></i>Agent City</a>
-    <a href="#daedro"><i style="background:var(--g-red)"></i>Daedro</a>
-    <a href="#pacer"><i style="background:var(--g-yellow)"></i>Pacer</a>
-    <a href="#meiya"><i style="background:var(--g-green)"></i>Meiya Candle Studio</a>
-    <a href="#hollowbound"><i style="background:var(--g-blue)"></i>Hollowbound</a>
-    <a href="#seeded"><i style="background:var(--g-red)"></i>Seeded</a>
+    <a href="#agentcity">Agent City</a>
+    <a href="#daedro">Daedro</a>
+    <a href="#pacer">Pacer</a>
+    <a href="#meiya">Meiya Candle Studio</a>
+    <a href="#hollowbound">Hollowbound</a>
+    <a href="#seeded">Seeded</a>
   </nav>
 
   <article class="project first" id="agentcity">
-    <aside class="hl"><h4><span aria-hidden="true">✦</span>Why it matters</h4><ul>
+    <aside class="hl"><h4>Results</h4><ul>
       <li>Selected to present at the <b>OpenAI Student Collective Showcase</b></li>
       <li>Runs the <b>real TikTok marketing</b> for Meiya Candle Studio, not a demo</li>
       <li>Approval locks the exact revision, so <b>nothing ships without a person saying yes</b></li>
       <li>Backed by <b>83 backend tests</b> and <b>75 browser checks</b></li>
     </ul></aside>
     <div class="p-head">
-      <div><div class="label"><i style="background:var(--g-blue)"></i>AI agents · multi-agent workflow</div><h3>Agent City</h3>
+      <div><div class="label">AI agents · multi-agent workflow</div><h3>Agent City</h3>
       <p class="sum">An AI marketing team that works in a pixel-art office. Each desk is one step: fact-check, research, brief, brand check, approval, posting, results.</p></div>
       <div class="acts"><a class="btn dark" href="https://agentcity-eight.vercel.app" target="_blank" rel="noopener">Open the city ↗</a><a class="btn" href="https://github.com/JadElayan/SeaJado" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
@@ -315,13 +329,13 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   </article>
 
   <article class="project" id="daedro">
-    <aside class="hl"><h4><span aria-hidden="true">✦</span>Why it matters</h4><ul>
+    <aside class="hl"><h4>Results</h4><ul>
       <li>In a live demo, caught a one-line gripper regression in <b>68 of 80 scenarios</b> and <b>blocked the merge in under a minute</b></li>
       <li>Trusted the simulation first: the physics check agreed with friction theory in <b>80 of 81 cases</b></li>
       <li>Ships as a <b>CLI and a GitHub Action</b>, with one-command replay of any failure</li>
     </ul></aside>
     <div class="p-head">
-      <div><div class="label"><i style="background:var(--g-red)"></i>Robotics · developer tools · testing</div><h3>Daedro</h3>
+      <div><div class="label">Robotics · developer tools · testing</div><h3>Daedro</h3>
       <p class="sum">Regression tests for robot software. Daedro runs the old and new controller on the same seeded MuJoCo scenarios and shows exactly what got worse.</p></div>
       <div class="acts"><a class="btn dark" href="https://daedro.vercel.app" target="_blank" rel="noopener">daedro.vercel.app ↗</a><a class="btn" href="https://github.com/JadElayan/Daedro" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
@@ -343,13 +357,13 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   </article>
 
   <article class="project" id="pacer">
-    <aside class="hl"><h4><span aria-hidden="true">✦</span>Why it matters</h4><ul>
+    <aside class="hl"><h4>Results</h4><ul>
       <li><b>1st place</b> at a UCI hackathon sponsored by <b>OpenAI Codex</b></li>
       <li>Students get help on any step <b>without raising a hand</b>, and teachers see who is stuck</li>
       <li>Join with a <b>6-digit code or QR</b>. No install, no account needed</li>
     </ul></aside>
     <div class="p-head">
-      <div><div class="label"><i style="background:var(--g-yellow)"></i>Hackathon winner · edtech · AI</div><h3>Pacer</h3>
+      <div><div class="label">Hackathon winner · edtech · AI</div><h3>Pacer</h3>
       <p class="sum">The classroom, in sync. One shared lesson, with every student moving through it their own way. Teachers write and present live while Pacer explains any step a student asks about.</p></div>
       <div class="acts"><a class="btn dark" href="https://pacer-demo.vercel.app" target="_blank" rel="noopener">Try Pacer ↗</a></div>
     </div>
@@ -368,13 +382,13 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   </article>
 
   <article class="project" id="meiya">
-    <aside class="hl"><h4><span aria-hidden="true">✦</span>Why it matters</h4><ul>
+    <aside class="hl"><h4>Results</h4><ul>
       <li>A live business: about <b>$2,600 in revenue</b>, including <b>$1,095 online</b> across 24 orders</li>
       <li><b>Featured by PostHog</b>, and they ran my storefront redesign post as a LinkedIn ad</li>
       <li>I designed <b>the whole brand</b>: ukiyo-e labels, five scents, packaging and the Shopify store</li>
     </ul></aside>
     <div class="p-head">
-      <div><div class="label"><i style="background:var(--g-green)"></i>Brand · packaging · e-commerce</div><h3>Meiya Candle Studio</h3>
+      <div><div class="label">Brand · packaging · e-commerce</div><h3>Meiya Candle Studio</h3>
       <p class="sum">A premium candle brand inspired by Japanese ukiyo-e woodblock art. Soy wax, bamboo wicks, $24.99 a candle, or the Core Collection of four for $80.</p></div>
       <div class="acts"><a class="btn dark" href="https://meiyacandlestudio.com" target="_blank" rel="noopener">Shop Meiya ↗</a></div>
     </div>
@@ -402,24 +416,24 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   </article>
 
   <article class="project" id="hollowbound">
-    <aside class="hl"><h4><span aria-hidden="true">✦</span>Why it matters</h4><ul>
+    <aside class="hl"><h4>Results</h4><ul>
       <li><b>Built solo</b>: a custom WebGL renderer, a real-time Node.js game server, and every model and animation</li>
       <li><b>1 to 4 players online</b> with a room code, on desktop and phones, no download</li>
       <li><b>200+ automated tests</b> across combat, bosses, models and animation</li>
     </ul></aside>
     <div class="p-head">
-      <div><div class="label"><i style="background:var(--g-blue)"></i>Game · multiplayer · solo build</div><h3>Hollowbound</h3>
+      <div><div class="label">Game · multiplayer · solo build</div><h3>Hollowbound</h3>
       <p class="sum">A Souls-inspired co-op roguelike you play in the browser. Pick a class, gather in Willowmere, and fight bosses that each get their own entrance.</p></div>
       <div class="acts"><a class="btn dark" href="https://hollowbound.onrender.com" target="_blank" rel="noopener">Play it ↗</a></div>
     </div>
     <div class="viewer" data-media='[
       {"v":"assets/video/hollowbound-trailer.mp4","p":"assets/video/hollowbound-trailer-poster.jpg","c":"Trailer"},
+      {"i":"assets/img/hb-cover.webp","c":"Hollowbound: a co-op RPG"},
       {"i":"assets/img/hb-veyr.webp","c":"Veyr, the Hollow Regent, makes his entrance"},
       {"i":"assets/img/hb-ysveth.webp","c":"Ysveth, the Rime Wyvern"},
       {"i":"assets/img/hb-mauler.webp","c":"Gurgoth, the Cobalt Mauler"},
       {"i":"assets/img/hb-pale.webp","c":"The Swordsman’s Pale Judgment finisher"},
       {"i":"assets/img/hb-boss.webp","c":"The Veyr fight"},
-      {"i":"assets/img/hb-cover.webp","c":"Key art"},
       {"i":"assets/img/hb-village.webp","c":"Willowmere, the shared village"}]'></div>
     <div class="p-body">
       <ul class="built">
@@ -432,13 +446,13 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   </article>
 
   <article class="project" id="seeded">
-    <aside class="hl"><h4><span aria-hidden="true">✦</span>Why it matters</h4><ul>
+    <aside class="hl"><h4>Results</h4><ul>
       <li>Launched solo with <b>12 signups</b> and <b>3 paying subscribers</b></li>
       <li><b>All 12</b> finished the AI intake, the design bet I was least sure about</li>
       <li>Cut AI cost so each job posting is scored by Claude <b>once</b>, then cached</li>
     </ul></aside>
     <div class="p-head">
-      <div><div class="label"><i style="background:var(--g-red)"></i>Full-stack · AI matching · product</div><h3>Seeded</h3>
+      <div><div class="label">Full-stack · AI matching · product</div><h3>Seeded</h3>
       <p class="sum">Internship matching for students with no experience. Seeded sorts roles by your real level into Reach, Target, Realistic and Foundational, so you apply where you can win.</p></div>
       <div class="acts"><a class="btn dark" href="https://seeded.careers" target="_blank" rel="noopener">seeded.careers ↗</a></div>
     </div>
@@ -467,9 +481,9 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     <div class="card offclock">
       <div class="label">Off the clock</div>
       <ul>
-        <li><i style="background:var(--g-blue)">≈</i>Surfing</li>
-        <li><i style="background:var(--g-red)">◐</i>Cooking</li>
-        <li><i style="background:var(--g-yellow)">♞</i>Losing at chess</li>
+        <li><i>≈</i>Surfing</li>
+        <li><i>◐</i>Cooking</li>
+        <li><i>♞</i>Losing at chess</li>
       </ul>
     </div>
   </section>
