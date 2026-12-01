@@ -125,6 +125,8 @@ p { margin: 0; }
 .stage.light { background: #fff; border: 1px solid var(--line); }
 .stage .cap { position: absolute; left: 14px; bottom: 12px; color: #fff; background: rgba(0,0,0,.5); backdrop-filter: blur(6px); padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 500; max-width: calc(100% - 28px); }
 .stage.light .cap { color: var(--ink); background: rgba(255,255,255,.88); border: 1px solid var(--line); }
+.stage .sound { position: absolute; right: 14px; bottom: 12px; border: 0; cursor: pointer; color: #fff; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 999px; font: 600 13px/1 var(--body); transition: background .2s; }
+.stage .sound:hover { background: rgba(0,0,0,.75); }
 @keyframes fadein { from { opacity: 0; } }
 .thumbs { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: thin; }
 .thumbs button { flex: 0 0 132px; scroll-snap-align: start; border: 2px solid transparent; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--soft); position: relative; aspect-ratio: 16 / 10; transition: border-color .2s, transform .3s var(--spring); }
@@ -427,7 +429,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
       <div class="acts"><a class="btn dark" href="https://hollowbound.onrender.com" target="_blank" rel="noopener">Play it ↗</a></div>
     </div>
     <div class="viewer" data-media='[
-      {"v":"assets/video/hollowbound-trailer.mp4","p":"assets/video/hollowbound-trailer-poster.jpg","c":"Trailer"},
+      {"v":"assets/video/hollowbound-trailer-full.mp4","p":"assets/video/hollowbound-trailer-full-poster.jpg","c":"Trailer · four classes, three expeditions, six guardians","audio":1},
       {"i":"assets/img/hb-cover.webp","c":"Hollowbound: a co-op RPG"},
       {"i":"assets/img/hb-hub.webp","c":"Willowmere, the shared village"},
       {"i":"assets/img/hb-ice.webp","c":"Ysveth in the Frozen Reach"},
@@ -530,6 +532,11 @@ $$('.viewer').forEach(vw => {
     else { el = document.createElement('img'); el.src = it.i; el.alt = it.c; el.decoding = 'async'; }
     const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = it.c;
     stage.append(el, cap);
+    if (it.v && it.audio) {
+      const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'sound'; sb.textContent = '🔊 Sound on';
+      sb.addEventListener('click', e => { e.stopPropagation(); el.muted = !el.muted; if (!el.muted) { el.currentTime = el.currentTime; el.play().catch(() => {}); } sb.textContent = el.muted ? '🔊 Sound on' : '🔇 Sound off'; });
+      stage.append(sb);
+    }
     $$('button', thumbs).forEach((b, j) => b.setAttribute('aria-pressed', j === i));
   };
   items.forEach((it, i) => {
