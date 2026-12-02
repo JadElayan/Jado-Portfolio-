@@ -92,6 +92,8 @@ p { margin: 0; }
 @keyframes blink { 50% { opacity: .2; } }
 
 /* results box */
+.phn { white-space: nowrap; }
+.ph { display: inline-block; height: .95em; width: auto; vertical-align: -0.12em; margin: 0 .3em 0 .05em; }
 .hl { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; }
 .hl h4 { margin: 0 0 10px; font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; color: var(--muted); }
 .hl h4::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ball); box-shadow: inset -2px -2px 0 rgba(0,0,0,.12); }
@@ -308,7 +310,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
       <li>Selected to present <b>Agent City</b> and <b>Pacer</b> at the <b>OpenAI Student Collective Showcase</b></li>
       <li><b>1st place</b>, UCI hackathon sponsored by <b>OpenAI Codex</b>, with Pacer</li>
       <li><b>Top 10</b>, UCI Claude Impact Lab (Affordable Housing)</li>
-      <li>Featured by <b>PostHog</b> as a student success story</li>
+      <li>Featured by <b class="phn"><img class="ph" src="assets/img/posthog.svg" alt="" width="30" height="16">PostHog</b> as a student success story</li>
     </ul>
   </aside>
 
@@ -424,7 +426,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   <article class="project" id="meiya">
     <aside class="hl"><h4>Results</h4><ul>
       <li>A live business: about <b>$2,600 in revenue</b>, including <b>$1,095 online</b> across 24 orders</li>
-      <li><b>Featured by PostHog</b>, and they ran my storefront redesign post as a LinkedIn ad</li>
+      <li><b>Featured by <span class="phn"><img class="ph" src="assets/img/posthog.svg" alt="" width="30" height="16">PostHog</span></b> as a student success story, and they ran my storefront redesign post as a LinkedIn ad</li>
       <li>I designed <b>the whole brand</b>: ukiyo-e labels, five scents, packaging and the Shopify store</li>
     </ul></aside>
     <div class="p-head">
