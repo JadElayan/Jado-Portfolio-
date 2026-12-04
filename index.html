@@ -220,6 +220,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
 .blk { display: grid; gap: 14px; }
 .blk h4, .ba .label { margin: 0; font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
 .blk > p { font-size: 20px; line-height: 1.6; color: var(--ink-2); max-width: 48rem; }
+.blk > p.note { font-size: 16px; color: var(--muted); }
 .blk > p b { color: var(--ink); font-weight: 600; }
 
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: st; }
@@ -481,6 +482,20 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
         <div class="m-acts"><button type="button" tabindex="-1">Paper trade first</button><button type="button" class="ghost" tabindex="-1">Edit rules</button></div>
         <figcaption>My concept sketch of the idea → rules → backtest flow, with sample data. Not Conviction's production UI.</figcaption>
       </figure>
+    </div>
+
+
+    <div class="blk">
+      <h4>The product today</h4>
+      <p class="note">Real screens from Conviction's live app, from my own account in paper-trading mode.</p>
+      <div class="viewer" data-media='[
+        {"i":"assets/img/conv-feed.webp","c":"Feed: ready-made strategies written in plain English","light":1},
+        {"i":"assets/img/conv-rules.webp","c":"Every strategy reads back as entry and exit rules before it runs","light":1},
+        {"i":"assets/img/conv-backtest.webp","c":"Backtest shows return next to max drawdown, and how the S&P 500 did over the same dates","light":1},
+        {"i":"assets/img/conv-paper-trades.webp","c":"Paper trading: every order shows why it is queued","light":1},
+        {"i":"assets/img/conv-paper-pnl.webp","c":"Forward paper performance, kept separate from the backtest","light":1},
+        {"i":"assets/img/conv-paper-settings.webp","c":"Simulated account settings","light":1},
+        {"i":"assets/img/conv-feed-ideas.webp","c":"Ideas across stocks, crypto, options and prediction markets","light":1}]'></div>
     </div>
 
     <dl class="meta">
