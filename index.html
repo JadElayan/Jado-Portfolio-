@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <title>Jad Elayan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Jad Elayan builds working AI software from real workflows: Agent City, Daedro, Pacer, Meiya Candle Studio, Hollowbound and Seeded.">
+<meta name="description" content="Jad Elayan, product designer and builder at UC Irvine. Case studies: Conviction (YC S25), Meiya Candle Studio, Seeded. Plus Agent City, Pacer, Daedro and Hollowbound.">
 <meta property="og:title" content="Jad Elayan">
-<meta property="og:description" content="Forward deployed engineer at UC Irvine. Agent City, Daedro, Pacer, Meiya Candle Studio, Hollowbound, Seeded.">
+<meta property="og:description" content="Product designer and builder at UC Irvine. Case studies: Conviction (YC S25), Meiya Candle Studio, Seeded.">
 <meta property="og:image" content="assets/img/jad-portrait.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -199,6 +199,121 @@ p { margin: 0; }
 .contact .row .btn:hover { background: rgba(255,255,255,.2); }
 footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
+/* case studies */
+.index a i { width: 9px; height: 9px; border-radius: 50%; }
+.cs { padding-top: 80px; margin-top: 80px; border-top: 1px solid var(--line); scroll-margin-top: 70px; display: grid; gap: 30px; }
+.cs.first { border-top: 0; margin-top: 24px; padding-top: 0; }
+.cs-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: end; }
+.cs-head .label { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; line-height: 1.4; }
+.cs-head .label i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.cs h3 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; max-width: 21ch; }
+.cs .sum { font-size: 20px; line-height: 1.5; color: var(--ink-2); margin-top: 14px; max-width: 42rem; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.lime { background: var(--ball); color: var(--ink); border-color: var(--ball); }
+.btn.lime:hover { background: #e2ee74; }
+
+.meta { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.meta div { background: var(--card); padding: 16px 20px; }
+.meta dt { font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.meta dd { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.4; }
+
+.blk { display: grid; gap: 14px; }
+.blk h4, .ba .label { margin: 0; font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
+.blk > p { font-size: 20px; line-height: 1.6; color: var(--ink-2); max-width: 48rem; }
+.blk > p b { color: var(--ink); font-weight: 600; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: st; }
+.steps li { counter-increment: st; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 8px; align-content: start; position: relative; }
+.steps li::before { content: "0" counter(st); font: 600 12px/1 var(--mono); color: var(--muted); letter-spacing: .1em; }
+.steps li b { font: 800 18px/1.2 var(--display); letter-spacing: -0.01em; }
+.steps li span { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+
+.decs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dec { background: var(--soft); border-radius: 18px; padding: 22px; display: grid; gap: 8px; align-content: start; transition: transform .35s var(--spring); }
+.dec:hover { transform: translateY(-3px); }
+.dec b { font: 800 19px/1.25 var(--display); letter-spacing: -0.015em; }
+.dec p { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.stat { border: 2px solid transparent; border-radius: 18px; padding: 20px 22px; display: grid; gap: 8px; align-content: start;
+  background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, #f2a24b, #fde2b8 50%, #e7743a) border-box; }
+.stat > b { font: 900 clamp(28px, 3.4vw, 40px)/1 var(--display); letter-spacing: -0.04em; }
+.ph-stat > b { font-size: clamp(22px, 2.4vw, 28px); }
+.stat > span { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+
+.ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.ba-c { border-radius: 18px; padding: 22px; display: grid; gap: 10px; align-content: start; }
+.ba-c.before { background: #f4efe4; border: 1px dashed #d7cdb6; color: var(--ink-2); }
+.ba-c.before .label { color: var(--muted); }
+.ba-c.after { background: var(--ink); color: #fff; }
+.ba-c.after .label { color: var(--ball); }
+.ba-c b { font: 800 22px/1.15 var(--display); letter-spacing: -0.02em; }
+.ba-c p { font-size: 16px; line-height: 1.55; opacity: .85; }
+.ba-arrow { align-self: center; font: 900 28px/1 var(--display); color: var(--clay); }
+
+/* featured: Conviction */
+.feat { background: radial-gradient(120% 90% at 100% 0%, #24306a 0%, #121c45 45%, #0b1130 100%); color: #fff; border-radius: 30px; padding: clamp(24px, 4vw, 52px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 48px); align-items: center; position: relative; overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(18,28,69,.55); }
+.feat::after { content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%; right: -120px; bottom: -160px; background: radial-gradient(circle, rgba(212,225,87,.22), transparent 70%); pointer-events: none; }
+.feat-copy { display: grid; gap: 18px; position: relative; z-index: 1; }
+.badge { display: inline-flex; align-items: center; gap: 10px; width: fit-content; font: 600 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ball); background: rgba(212,225,87,.1); border: 1px solid rgba(212,225,87,.3); padding: 8px 12px; border-radius: 999px; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ball); box-shadow: 0 0 0 0 rgba(212,225,87,.7); animation: pulse 1.8s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(212,225,87,0); } 100% { box-shadow: 0 0 0 0 rgba(212,225,87,0); } }
+.feat-brand { display: flex; align-items: center; gap: 10px; font: 600 22px/1 var(--display); }
+.feat-brand em { font: 600 11px/1 var(--mono); font-style: normal; letter-spacing: .08em; background: #f26522; color: #fff; padding: 5px 7px; border-radius: 6px; }
+.feat h3 { color: #fff; font-size: clamp(34px, 4.2vw, 52px); max-width: 16ch; }
+.feat-sum { font-size: 18.5px; line-height: 1.6; color: rgba(255,255,255,.8); max-width: 34rem; }
+
+.mock { margin: 0; position: relative; z-index: 1; background: #0a0f26; border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 16px; display: grid; gap: 12px; font-size: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.mock-bar { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.5); font: 500 12px/1 var(--mono); }
+.mock-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.mock-bar span { margin-left: 8px; }
+.m-you { background: #2b3672; border-radius: 16px 16px 4px 16px; padding: 12px 14px; justify-self: end; max-width: 88%; line-height: 1.45; }
+.m-who { display: block; font: 600 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 6px; }
+.m-card { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 14px; }
+.m-h { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; margin-bottom: 10px; }
+.m-h span { font: 500 10.5px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.m-rules dl { margin: 0; display: grid; gap: 6px; }
+.m-rules dl div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.04); }
+.m-rules dt { color: rgba(255,255,255,.55); }
+.m-rules dd { margin: 0; font: 500 13px/1.5 var(--mono); }
+.m-rules .warn { background: rgba(242,162,75,.12); box-shadow: inset 0 0 0 1px rgba(242,162,75,.35); }
+.m-rules .warn dd { color: #f6c07a; }
+.chart { width: 100%; height: 110px; display: block; }
+.chart .ln { stroke-dasharray: 520; stroke-dashoffset: 520; }
+.reveal.in .chart .bh { animation: draw 1.4s ease forwards .2s; }
+.reveal.in .chart .st { animation: draw 1.6s cubic-bezier(.3,.7,.2,1) forwards .5s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.m-legend { display: flex; gap: 14px; font-size: 12px; color: rgba(255,255,255,.6); margin: 6px 0 10px; }
+.m-legend i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.m-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.m-stats div { background: rgba(255,255,255,.05); border-radius: 10px; padding: 8px 9px; display: grid; gap: 3px; }
+.m-stats b { font: 800 16px/1 var(--display); color: var(--ball); }
+.m-stats .neg b { color: #f39a7a; }
+.m-stats span { font-size: 11px; color: rgba(255,255,255,.55); }
+.m-acts { display: flex; gap: 8px; }
+.m-acts button { border: 0; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 14px; background: var(--ball); color: var(--ink); cursor: default; }
+.m-acts .ghost { background: rgba(255,255,255,.08); color: #fff; }
+.mock figcaption { font-size: 12px; line-height: 1.45; color: rgba(255,255,255,.45); }
+
+@media (max-width: 960px) {
+  .feat { grid-template-columns: minmax(0, 1fr); }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .decs { grid-template-columns: minmax(0, 1fr); }
+  .cs-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .meta, .steps { grid-template-columns: minmax(0, 1fr); }
+  .ba { grid-template-columns: minmax(0, 1fr); }
+  .ba-arrow { transform: rotate(90deg); justify-self: center; }
+  .m-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs { padding-top: 56px; margin-top: 56px; }
+  .feat { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .chart .ln { stroke-dashoffset: 0; } }
+
 /* tennis intro */
 .intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: hidden; }
 .intro[hidden] { display: none !important; }
@@ -280,14 +395,15 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
 </svg>
 <nav class="nav" aria-label="Sections">
   <a class="home" href="#top"><span>Jad Elayan</span></a>
-  <a href="#work">Work</a>
+  <a href="#work">Case studies</a>
+  <a href="#more">More work</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
 </nav>
 
 <main class="wrap" id="top">
   <section class="hero" aria-label="Intro">
-    <div class="label title-line"><img class="av" src="assets/img/jad-avatar.webp" alt="" width="28" height="28"><span>Forward deployed engineer</span><span class="sep">·</span><span>Founder, Meiya Candle Studio</span><span class="sep">·</span><span>UC Irvine</span></div>
+    <div class="label title-line"><img class="av" src="assets/img/jad-avatar.webp" alt="" width="28" height="28"><span>Product designer &amp; builder</span><span class="sep">·</span><span>Product &amp; Engineering Intern, Conviction (YC S25)</span><span class="sep">·</span><span>UC Irvine</span></div>
     <div class="name-row">
       <h1>Jad Elayan.</h1>
       <div class="doodles" aria-hidden="true">
@@ -295,9 +411,9 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
         <button class="tball" id="tball" aria-label="Tennis ball. Tap it."><svg viewBox="-30 -30 60 60" width="52" height="52"><circle r="28" fill="#d4e157"/><path d="M-21 -17 C -6 -6, -6 6, -21 17 M21 -17 C 6 -6, 6 6, 21 17" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></button>
       </div>
     </div>
-    <p class="lede">I build AI software for real workflows. I sit with the people doing the work, ship the tool, and test it until they can trust it.</p>
+    <p class="lede">I design products people can trust with real decisions, and I build what I design. I start with the people using it, prototype in Figma and with AI tools like Claude, then ship and measure.</p>
     <div class="links">
-      <a class="btn dark" href="#work">See projects ↓</a>
+      <a class="btn dark" href="#work">Read case studies ↓</a>
       <a class="btn" href="https://www.linkedin.com/in/jad-elayan/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="https://github.com/JadElayan" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://app.notion.com/p/jadelayan/Jad-Elayan-3dfc7e1f907b80798fdef2b9ca6222dd" target="_blank" rel="noopener">Notion ↗</a>
@@ -314,32 +430,213 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     </ul>
   </aside>
 
-  <section class="exp" aria-label="Experience">
-    <div class="exp-brand"><svg viewBox="0 0 48 32" width="44" height="30" aria-hidden="true"><path d="M4 22 A20 20 0 0 1 44 22 Z" fill="#fff"/><rect x="4" y="25" width="40" height="4" rx="2" fill="#fff"/></svg><span>conviction</span></div>
-    <div class="exp-body">
-      <div class="label">Experience · now</div>
-      <h3>Campus Ambassador, Conviction <span>(YC S25)</span></h3>
-      <p class="exp-sum">Conviction, a Y Combinator Summer 2025 company, lets people build, backtest and deploy trading strategies with AI. At UC Irvine I run its growth, which in practice makes me a growth intern.</p>
-      <ul>
-        <li><b>Content:</b> 7 posts a week across X, Instagram and TikTok, showing real strategies, backtests and paper trades.</li>
-        <li><b>Product:</b> I build and backtest new strategies every week so the content shows the product doing real work.</li>
-        <li><b>Growth:</b> I drive referred signups and bring Conviction to student clubs and investment societies.</li>
-        <li><b>Events and feedback:</b> I plan campus events like workshops and paper-trading competitions, and send a weekly report with results and product feedback.</li>
-      </ul>
-    </div>
-  </section>
-
   <div class="sec-head" id="work">
-    <h2>Selected work</h2>
-    <p>Videos play on their own. Tap a thumbnail to see more.</p>
+    <h2>Case studies</h2>
+    <p>How I go from a messy problem to a shipped product: research, decisions, results.</p>
   </div>
-  <nav class="index" aria-label="Projects">
+  <nav class="index" aria-label="Case studies and projects">
+    <a href="#conviction"><i style="background:#121c45"></i>Conviction</a>
+    <a href="#meiya"><i style="background:var(--clay)"></i>Meiya rebrand</a>
+    <a href="#seeded"><i style="background:var(--sage)"></i>Seeded onboarding</a>
+    <a href="#more"><i style="background:var(--sand)"></i>More work</a>
+  </nav>
+
+  <!-- CASE STUDY 01 · CONVICTION -->
+  <article class="cs first" id="conviction">
+    <div class="feat reveal">
+      <div class="feat-copy">
+        <div class="badge"><span class="pulse"></span>Featured · Case study 01 · In progress</div>
+        <div class="feat-brand"><svg viewBox="0 0 48 32" width="34" height="23" aria-hidden="true"><path d="M4 22 A20 20 0 0 1 44 22 Z" fill="#fff"/><rect x="4" y="25" width="40" height="4" rx="2" fill="#fff"/></svg><span>conviction</span><em>YC S25</em></div>
+        <h3>Making AI trading strategies something people can trust.</h3>
+        <p class="feat-sum">Conviction turns a plain-English trade idea into a backtested, automated trading strategy. I work across product and engineering: the web experience, usability, and the backend. As Campus Ambassador at UC Irvine, I also put the product in front of students every week.</p>
+        <div class="acts"><a class="btn lime" href="https://convictiontrade.ai" target="_blank" rel="noopener">convictiontrade.ai ↗</a></div>
+      </div>
+      <figure class="mock" aria-label="Concept sketch of the idea to rules to backtest flow">
+        <div class="mock-bar"><i></i><i></i><i></i><span>New strategy</span></div>
+        <div class="m-you"><span class="m-who">You</span>Buy QQQ when RSI drops below 30. Sell when it's back above 55.</div>
+        <div class="m-card m-rules">
+          <div class="m-h">Here's what I understood <span>Check before you run</span></div>
+          <dl>
+            <div><dt>Asset</dt><dd>QQQ · daily bars</dd></div>
+            <div><dt>Entry</dt><dd>RSI(14) &lt; 30</dd></div>
+            <div><dt>Exit</dt><dd>RSI(14) &gt; 55</dd></div>
+            <div class="warn"><dt>Stop-loss</dt><dd>None set · <u>Add one?</u></dd></div>
+          </dl>
+        </div>
+        <div class="m-card m-test">
+          <div class="m-h">Backtest · 5 years <span>Sample data</span></div>
+          <svg class="chart" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgba(255,255,255,.08)"><line x1="0" y1="27" x2="320" y2="27"/><line x1="0" y1="55" x2="320" y2="55"/><line x1="0" y1="83" x2="320" y2="83"/></g>
+            <polyline class="ln bh" fill="none" stroke="#7d86ad" stroke-width="2" points="0,92 30,86 60,90 90,74 120,80 150,64 180,70 210,58 240,66 270,48 300,52 320,44"/>
+            <polyline class="ln st" fill="none" stroke="#d4e157" stroke-width="2.6" points="0,92 30,84 60,85 90,70 120,72 150,56 180,58 210,44 240,47 270,32 300,30 320,22"/>
+          </svg>
+          <div class="m-legend"><span><i style="background:#d4e157"></i>Strategy</span><span><i style="background:#7d86ad"></i>Buy &amp; hold</span></div>
+          <div class="m-stats">
+            <div><b>+61%</b><span>Return</span></div>
+            <div class="neg"><b>−14%</b><span>Max drawdown</span></div>
+            <div><b>58%</b><span>Win rate</span></div>
+            <div><b>37</b><span>Trades</span></div>
+          </div>
+        </div>
+        <div class="m-acts"><button type="button" tabindex="-1">Paper trade first</button><button type="button" class="ghost" tabindex="-1">Edit rules</button></div>
+        <figcaption>My concept sketch of the idea → rules → backtest flow, with sample data. Not Conviction's production UI.</figcaption>
+      </figure>
+    </div>
+
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Product &amp; Engineering Intern, Campus Ambassador</dd></div>
+      <div><dt>Focus</dt><dd>Web UX, usability, backend, student growth</dd></div>
+      <div><dt>Company</dt><dd>Y Combinator S25, fintech</dd></div>
+      <div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div>
+    </dl>
+
+    <div class="blk">
+      <h4>The challenge</h4>
+      <p>Trading is high-stakes, and AI adds a new kind of doubt: <b>did it actually understand me?</b> A first-time investor has to go from an idea in their head to a strategy they understand, test it on past data, and only then risk real money. Every screen in that path has to earn trust.</p>
+    </div>
+
+    <div class="blk">
+      <h4>How I work on it</h4>
+      <ol class="steps">
+        <li><b>Use it like a user</b><span>I build and backtest new strategies every week, so I run into the same friction a new trader does.</span></li>
+        <li><b>Listen at scale</b><span>I run campus workshops and paper-trading competitions, then send the team a weekly report with student feedback.</span></li>
+        <li><b>Design the fix</b><span>I turn that feedback into clearer flows and better usability on the web product.</span></li>
+        <li><b>Ship it</b><span>I work on the backend too, so improvements make it into the product instead of staying in a mockup.</span></li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <h4>Design principles I bring to it</h4>
+      <div class="decs">
+        <div class="dec"><b>Show what the AI understood.</b><p>Before anything runs, the strategy should read back as plain rules a person can check, and point out what's missing, like a stop-loss.</p></div>
+        <div class="dec"><b>Put risk next to reward.</b><p>A backtest that shows return without drawdown is marketing, not information. Both numbers belong side by side.</p></div>
+        <div class="dec"><b>Practice before money.</b><p>Paper trading lets a beginner learn how a strategy behaves without losing anything, so it should be the obvious next step.</p></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>Weekly</b><span>product feedback report from student users</span></div>
+      <div class="stat"><b>7 / week</b><span>posts across X, Instagram and TikTok showing real strategies</span></div>
+      <div class="stat"><b>Every week</b><span>new strategies built and backtested in the product</span></div>
+    </div>
+  </article>
+
+  <!-- CASE STUDY 02 · MEIYA -->
+  <article class="cs" id="meiya">
+    <div class="cs-head">
+      <div>
+        <div class="label"><i style="background:var(--clay)"></i>Case study 02 · Brand, packaging and e-commerce design</div>
+        <h3>Rebranding a candle company so it stops looking like every other candle.</h3>
+        <p class="sum">Meiya Candle Studio is a premium candle brand inspired by Japanese ukiyo-e woodblock art. I co-founded it and lead all design: identity, labels, packaging and the Shopify store.</p>
+      </div>
+      <div class="acts"><a class="btn dark" href="https://meiyacandlestudio.com" target="_blank" rel="noopener">Shop Meiya ↗</a></div>
+    </div>
+
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Co-founder, head of design</dd></div>
+      <div><dt>Team</dt><dd>3 co-founders; I own brand and design</dd></div>
+      <div><dt>Timeline</dt><dd>2025 to now</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Adobe, Shopify, PostHog</dd></div>
+    </dl>
+
+    <div class="blk">
+      <h4>The problem</h4>
+      <p>Our first labels looked like <b>any minimalist candle on the shelf</b>, and the storefront was a busy cream-and-gold layout. Nothing told a shopper why Meiya was different, or why it was worth $24.99.</p>
+    </div>
+
+    <div class="ba">
+      <div class="ba-c before"><span class="label">Before · v1</span><b>Generic minimalism</b><p>Plain labels any brand could use. A crowded cream-and-gold store with many products competing on every screen.</p></div>
+      <div class="ba-arrow" aria-hidden="true">→</div>
+      <div class="ba-c after"><span class="label">After · v2</span><b>Ukiyo-e, ink and paper</b><p>One woodblock scene per scent. A calm ink-and-paper store that shows one candle per screen, so each one gets its moment.</p></div>
+    </div>
+
+    <div class="viewer" data-media='[
+      {"v":"assets/video/meiya.mp4","p":"assets/video/meiya-poster.jpg","c":"meiyacandlestudio.com today"},
+      {"i":"assets/img/meiya-lineup.webp","c":"The Core Collection","light":1},
+      {"i":"assets/img/meiya-window.webp","c":"The collection in natural light"},
+      {"i":"assets/img/meiya-in-hand.webp","c":"Asian Plum & Green Tea"},
+      {"i":"assets/img/meiya-core.webp","c":"Core Collection poster","light":1},
+      {"i":"assets/img/meiya-bundle.webp","c":"The $80 bundle","light":1}]'></div>
+
+    <div class="blk">
+      <h4>Key decisions</h4>
+      <div class="decs">
+        <div class="dec"><b>One scene per scent.</b><p>Each label is its own ukiyo-e scene, so the scents read as a collection worth owning together, not as interchangeable jars.</p></div>
+        <div class="dec"><b>One candle per screen.</b><p>The store went from a crowded grid to ink and paper with room to breathe. Fewer choices per screen, clearer story per product.</p></div>
+        <div class="dec"><b>Price for the collection.</b><p>$24.99 a candle, or the Core Collection of four for $80. The bundle gives the art a reason to be collected.</p></div>
+      </div>
+    </div>
+
+    <div class="products">
+      <a class="product" href="https://meiyacandlestudio.com/products/yuzu-sweet-orange" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-yuzu.webp" alt="Yuzu and Sweet Orange candle"><b>Yuzu &amp; Sweet Orange</b><span>No. 01 · $24.99</span></a>
+      <a class="product" href="https://meiyacandlestudio.com/products/jasmine-white-tea-no-05" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-jasmine.webp" alt="Jasmine and White Tea candle"><b>Jasmine &amp; White Tea</b><span>No. 02 · $24.99</span></a>
+      <a class="product" href="https://meiyacandlestudio.com/products/mandarin-osmanthus-no-03" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-mandarin.webp" alt="Mandarin and Osmanthus candle"><b>Mandarin &amp; Osmanthus</b><span>No. 03 · $24.99</span></a>
+      <a class="product" href="https://meiyacandlestudio.com/products/asian-plum-green-tea-no-04" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-plum.webp" alt="Asian Plum and Green Tea candle"><b>Asian Plum &amp; Green Tea</b><span>No. 04 · $24.99</span></a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>~$2,600</b><span>total revenue, including $1,095 online across 24 orders</span></div>
+      <div class="stat"><b>1,458</b><span>store sessions</span></div>
+      <div class="stat"><b>1.65%</b><span>online conversion rate</span></div>
+      <div class="stat ph-stat"><b><span class="phn"><img class="ph" src="assets/img/posthog.svg" alt="" width="30" height="16">PostHog</span></b><span>featured us as a student success story and ran my storefront redesign post as a LinkedIn ad</span></div>
+    </div>
+  </article>
+
+  <!-- CASE STUDY 03 · SEEDED -->
+  <article class="cs" id="seeded">
+    <div class="cs-head">
+      <div>
+        <div class="label"><i style="background:var(--sage)"></i>Case study 03 · Onboarding and growth design</div>
+        <h3>Designing an onboarding flow that every user finished.</h3>
+        <p class="sum">Seeded matches students who have no experience with their first internships and research roles. I designed and built it solo, from the first sketch to paying users.</p>
+      </div>
+      <div class="acts"><a class="btn dark" href="https://seeded.careers" target="_blank" rel="noopener">seeded.careers ↗</a></div>
+    </div>
+
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Founder, solo designer and engineer</dd></div>
+      <div><dt>Research</dt><dd>UX teardowns of LinkedIn, Indeed, Greenhouse</dd></div>
+      <div><dt>Timeline</dt><dd>Sep to Nov 2026</dd></div>
+      <div><dt>Tools</dt><dd>Next.js, Supabase, Stripe, PostHog, Claude</dd></div>
+    </dl>
+
+    <div class="blk">
+      <h4>The problem</h4>
+      <p>Job boards start with a blank résumé box. For a student with no experience, that box is the moment they give up. And a match score like "62%" doesn't tell them what to actually do next.</p>
+    </div>
+
+    <div class="viewer" data-media='[
+      {"i":"assets/img/seeded-intake.webp","c":"Experience Excavation: one question at a time","light":1},
+      {"i":"assets/img/seeded-jobs.webp","c":"Tiered matches","light":1},
+      {"v":"assets/video/seeded-trailer.mp4","p":"assets/video/seeded-trailer-poster.jpg","c":"Trailer","audio":1},
+      {"v":"assets/video/seeded.mp4","p":"assets/video/seeded-poster.jpg","c":"seeded.careers"},
+      {"i":"assets/img/seeded-hero.webp","c":"Landing page","light":1}]'></div>
+
+    <div class="blk">
+      <h4>Key decisions</h4>
+      <div class="decs">
+        <div class="dec"><b>A conversation, not a form.</b><p>"Experience Excavation" asks one question at a time and finds experience students didn't know counted, scored against an evidence rubric.</p></div>
+        <div class="dec"><b>Tiers, not a score.</b><p>Roles sort into Reach, Target, Realistic and Foundational, so the next step is obvious: apply where you can win.</p></div>
+        <div class="dec"><b>Real or nothing.</b><p>I removed every placeholder listing, even when that meant designing honest empty states, and paused a feature that kept failing.</p></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>12 / 12</b><span>users finished the AI intake, the design bet I was least sure about</span></div>
+      <div class="stat"><b>3</b><span>paying subscribers out of 12 signups</span></div>
+      <div class="stat"><b>1×</b><span>each job is scored by Claude once and cached, which cut AI cost</span></div>
+    </div>
+  </article>
+
+  <div class="sec-head" id="more">
+    <h2>More work</h2>
+    <p>Things I designed and built end to end. Videos play on their own. Tap a thumbnail to see more.</p>
+  </div>
+  <nav class="index" aria-label="More projects">
     <a href="#agentcity">Agent City</a>
-    <a href="#daedro">Daedro</a>
     <a href="#pacer">Pacer</a>
-    <a href="#meiya">Meiya Candle Studio</a>
+    <a href="#daedro">Daedro</a>
     <a href="#hollowbound">Hollowbound</a>
-    <a href="#seeded">Seeded</a>
   </nav>
 
   <article class="project first" id="agentcity">
@@ -370,33 +667,6 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     </div>
   </article>
 
-  <article class="project" id="daedro">
-    <aside class="hl"><h4>Results</h4><ul>
-      <li>In a live demo, caught a one-line gripper regression in <b>68 of 80 scenarios</b> and <b>blocked the merge in under a minute</b></li>
-      <li>Trusted the simulation first: the physics check agreed with friction theory in <b>80 of 81 cases</b></li>
-      <li>Ships as a <b>CLI and a GitHub Action</b>, with one-command replay of any failure</li>
-    </ul></aside>
-    <div class="p-head">
-      <div><div class="label">Robotics · developer tools · testing</div><h3>Daedro</h3>
-      <p class="sum">Regression tests for robot software. Daedro runs the old and new controller on the same seeded MuJoCo scenarios and shows exactly what got worse.</p></div>
-      <div class="acts"><a class="btn dark" href="https://daedro.vercel.app" target="_blank" rel="noopener">daedro.vercel.app ↗</a><a class="btn" href="https://github.com/JadElayan/Daedro" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </div>
-    <div class="viewer" data-media='[
-      {"v":"assets/video/daedro-trailer.mp4","p":"assets/video/daedro-trailer-poster.jpg","c":"Trailer"},
-      {"v":"assets/video/daedro-demo.mp4","p":"assets/video/daedro-demo-poster.jpg","c":"Scenario 137: same part, two controllers"},
-      {"i":"assets/img/daedro-scenario.webp","c":"The update drops the part"},
-      {"i":"assets/img/daedro-shot.webp","c":"daedro.vercel.app"}]'></div>
-    <div class="p-body">
-      <ul class="built">
-        <li><b>Same seed, same result:</b> any difference between runs comes from the code change.</li>
-        <li><b>Pull request reports</b> with side-by-side video of each regressed scenario.</li>
-        <li><b>Per-hardware verdicts:</b> Ready, Blocked, or Needs hardware test.</li>
-        <li><b>Bring your own controller</b>, including camera-based policies, with experimental SO-101 support.</li>
-      </ul>
-      <dl class="facts"><dt>Role</dt><dd>Built it end to end, Nov 2026 to now</dd><dt>Stack</dt><dd>Python, MuJoCo, GitHub Actions</dd><dt>Stage</dt><dd>Working CLI and CI, talking to robotics teams</dd></dl>
-    </div>
-  </article>
-
   <article class="project" id="pacer">
     <aside class="hl"><h4>Results</h4><ul>
       <li><b>1st place</b> at a UCI hackathon sponsored by <b>OpenAI Codex</b></li>
@@ -423,37 +693,30 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     </div>
   </article>
 
-  <article class="project" id="meiya">
+  <article class="project" id="daedro">
     <aside class="hl"><h4>Results</h4><ul>
-      <li>A live business: about <b>$2,600 in revenue</b>, including <b>$1,095 online</b> across 24 orders</li>
-      <li><b>Featured by <span class="phn"><img class="ph" src="assets/img/posthog.svg" alt="" width="30" height="16">PostHog</span></b> as a student success story, and they ran my storefront redesign post as a LinkedIn ad</li>
-      <li>I designed <b>the whole brand</b>: ukiyo-e labels, five scents, packaging and the Shopify store</li>
+      <li>In a live demo, caught a one-line gripper regression in <b>68 of 80 scenarios</b> and <b>blocked the merge in under a minute</b></li>
+      <li>Trusted the simulation first: the physics check agreed with friction theory in <b>80 of 81 cases</b></li>
+      <li>Ships as a <b>CLI and a GitHub Action</b>, with one-command replay of any failure</li>
     </ul></aside>
     <div class="p-head">
-      <div><div class="label">Brand · packaging · e-commerce</div><h3>Meiya Candle Studio</h3>
-      <p class="sum">A premium candle brand inspired by Japanese ukiyo-e woodblock art. Soy wax, bamboo wicks, $24.99 a candle, or the Core Collection of four for $80.</p></div>
-      <div class="acts"><a class="btn dark" href="https://meiyacandlestudio.com" target="_blank" rel="noopener">Shop Meiya ↗</a></div>
+      <div><div class="label">Robotics · developer tools · testing</div><h3>Daedro</h3>
+      <p class="sum">Regression tests for robot software. Daedro runs the old and new controller on the same seeded MuJoCo scenarios and shows exactly what got worse.</p></div>
+      <div class="acts"><a class="btn dark" href="https://daedro.vercel.app" target="_blank" rel="noopener">daedro.vercel.app ↗</a><a class="btn" href="https://github.com/JadElayan/Daedro" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
     <div class="viewer" data-media='[
-      {"v":"assets/video/meiya.mp4","p":"assets/video/meiya-poster.jpg","c":"meiyacandlestudio.com today"},
-      {"i":"assets/img/meiya-lineup.webp","c":"The Core Collection","light":1},
-      {"i":"assets/img/meiya-window.webp","c":"The collection in natural light"},
-      {"i":"assets/img/meiya-in-hand.webp","c":"Asian Plum & Green Tea"},
-      {"i":"assets/img/meiya-core.webp","c":"Core Collection poster","light":1},
-      {"i":"assets/img/meiya-bundle.webp","c":"The $80 bundle","light":1}]'></div>
-    <div class="products">
-      <a class="product" href="https://meiyacandlestudio.com/products/yuzu-sweet-orange" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-yuzu.webp" alt="Yuzu and Sweet Orange candle"><b>Yuzu &amp; Sweet Orange</b><span>No. 01 · $24.99</span></a>
-      <a class="product" href="https://meiyacandlestudio.com/products/jasmine-white-tea-no-05" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-jasmine.webp" alt="Jasmine and White Tea candle"><b>Jasmine &amp; White Tea</b><span>No. 02 · $24.99</span></a>
-      <a class="product" href="https://meiyacandlestudio.com/products/mandarin-osmanthus-no-03" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-mandarin.webp" alt="Mandarin and Osmanthus candle"><b>Mandarin &amp; Osmanthus</b><span>No. 03 · $24.99</span></a>
-      <a class="product" href="https://meiyacandlestudio.com/products/asian-plum-green-tea-no-04" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-plum.webp" alt="Asian Plum and Green Tea candle"><b>Asian Plum &amp; Green Tea</b><span>No. 04 · $24.99</span></a>
-    </div>
+      {"v":"assets/video/daedro-trailer.mp4","p":"assets/video/daedro-trailer-poster.jpg","c":"Trailer"},
+      {"v":"assets/video/daedro-demo.mp4","p":"assets/video/daedro-demo-poster.jpg","c":"Scenario 137: same part, two controllers"},
+      {"i":"assets/img/daedro-scenario.webp","c":"The update drops the part"},
+      {"i":"assets/img/daedro-shot.webp","c":"daedro.vercel.app"}]'></div>
     <div class="p-body">
       <ul class="built">
-        <li><b>v1 to v2:</b> the first labels looked like any minimalist candle, so I rebuilt the identity around ukiyo-e art, one scene per scent.</li>
-        <li><b>Storefront redesign:</b> from a busy cream-and-gold layout to ink and paper, one candle per screen.</li>
-        <li><b>Go-to-market:</b> café wholesale, TikTok and Instagram, with marketing run by Agent City.</li>
+        <li><b>Same seed, same result:</b> any difference between runs comes from the code change.</li>
+        <li><b>Pull request reports</b> with side-by-side video of each regressed scenario.</li>
+        <li><b>Per-hardware verdicts:</b> Ready, Blocked, or Needs hardware test.</li>
+        <li><b>Bring your own controller</b>, including camera-based policies, with experimental SO-101 support.</li>
       </ul>
-      <dl class="facts"><dt>Role</dt><dd>Co-founder, head of design (team of 3)</dd><dt>Online</dt><dd>1,458 sessions, 1.65% conversion</dd><dt>Tools</dt><dd>Shopify, Figma, Adobe</dd></dl>
+      <dl class="facts"><dt>Role</dt><dd>Built it end to end, Nov 2026 to now</dd><dt>Stack</dt><dd>Python, MuJoCo, GitHub Actions</dd><dt>Stage</dt><dd>Working CLI and CI, talking to robotics teams</dd></dl>
     </div>
   </article>
 
@@ -489,39 +752,12 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     </div>
   </article>
 
-  <article class="project" id="seeded">
-    <aside class="hl"><h4>Results</h4><ul>
-      <li>Launched solo with <b>12 signups</b> and <b>3 paying subscribers</b></li>
-      <li><b>All 12</b> finished the AI intake, the design bet I was least sure about</li>
-      <li>Cut AI cost so each job posting is scored by Claude <b>once</b>, then cached</li>
-    </ul></aside>
-    <div class="p-head">
-      <div><div class="label">Full-stack · AI matching · product</div><h3>Seeded</h3>
-      <p class="sum">Internship matching for students with no experience. Seeded sorts roles by your real level into Reach, Target, Realistic and Foundational, so you apply where you can win.</p></div>
-      <div class="acts"><a class="btn dark" href="https://seeded.careers" target="_blank" rel="noopener">seeded.careers ↗</a></div>
-    </div>
-    <div class="viewer" data-media='[
-      {"v":"assets/video/seeded-trailer.mp4","p":"assets/video/seeded-trailer-poster.jpg","c":"Trailer","audio":1},
-      {"v":"assets/video/seeded.mp4","p":"assets/video/seeded-poster.jpg","c":"seeded.careers"},
-      {"i":"assets/img/seeded-jobs.webp","c":"Tiered matches","light":1},
-      {"i":"assets/img/seeded-intake.webp","c":"Experience Excavation: one question at a time","light":1},
-      {"i":"assets/img/seeded-hero.webp","c":"Landing page","light":1}]'></div>
-    <div class="p-body">
-      <ul class="built">
-        <li><b>Conversational intake</b> instead of a blank résumé box, scored against an evidence rubric.</li>
-        <li><b>Tiers, not a score:</b> a match percentage doesn't tell a student what to do next.</li>
-        <li><b>Real or nothing:</b> I removed every placeholder listing, even when that meant empty states.</li>
-      </ul>
-      <dl class="facts"><dt>Role</dt><dd>Solo engineer and designer</dd><dt>Stack</dt><dd>Next.js, Supabase, Stripe, PostHog, Claude</dd><dt>Timeline</dt><dd>Sep to Nov 2026</dd></dl>
-    </div>
-  </article>
-
-  <div class="sec-head" id="about"><h2>About</h2><p>UC Irvine, heading into Informatics.</p></div>
+  <div class="sec-head" id="about"><h2>About</h2><p>UC Irvine, Informatics.</p></div>
   <section class="about">
     <figure class="portrait"><img loading="lazy" src="assets/img/jad-portrait.webp" alt="Jad Elayan" width="800" height="1000"></figure>
     <div class="card bio">
-      <p>I build AI software that people rely on day to day. I built Agent City, an AI agent team that runs a real brand's marketing, and Daedro, a testing tool for robot software. I also founded Meiya Candle Studio, where I lead brand and design.</p>
-      <p>I like work that starts with someone's messy, real workflow and ends with software they actually use. I write tests, check my numbers, and say plainly when something isn't working yet. I'm also a Campus Ambassador at UC Irvine for Conviction (YC S25).</p>
+      <p>I'm a product designer who builds. I work on product and UX at Conviction, a YC fintech startup, lead all design for Meiya Candle Studio, and designed and shipped Seeded on my own.</p>
+      <p>I like work that starts with someone's messy, real problem and ends with a product they actually use. I talk to users, prototype fast, check my numbers, and say plainly when something isn't working yet. I also build AI tools like Agent City and Daedro, so I know what it takes to ship a design.</p>
     </div>
     <div class="card offclock">
       <div class="label">Off the clock</div>
@@ -533,7 +769,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     </div>
   </section>
   <section class="contact" id="contact">
-    <h3>Hiring for AI or forward deployed roles? Let's talk.</h3>
+    <h3>Hiring a product designer who ships? Let's talk.</h3>
     <div>
       <div class="mail"><span id="email">jado.elayan@gmail.com</span><button class="btn" id="copy">Copy email</button></div>
       <div class="row">
@@ -595,6 +831,11 @@ $$('.viewer').forEach(vw => {
   });
   show(0);
 });
+
+
+/* case-study reveal: draw the chart when the featured card scrolls into view */
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: 0.25 });
+$$('.reveal').forEach(el => RM ? el.classList.add('in') : rio.observe(el));
 
 /* copy email */
 $('#copy').addEventListener('click', async e => {

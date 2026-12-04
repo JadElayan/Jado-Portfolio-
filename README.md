@@ -2,4 +2,4 @@
 
 Static site: `index.html` plus `assets/` (images and videos). No build step.
 
-Projects: Agent City, Daedro, Pacer, Meiya Candle Studio, Hollowbound, Seeded.
+Case studies: Conviction, Meiya Candle Studio, Seeded. More work: Agent City, Pacer, Daedro, Hollowbound.
