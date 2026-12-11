@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <title>Jad Elayan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Jad Elayan, product designer and builder at UC Irvine. Case studies: Conviction (YC S25), Meiya Candle Studio, Seeded. Plus Agent City, Pacer, Daedro and Hollowbound.">
+<meta name="description" content="Jad Elayan, design technologist at UC Irvine. I design experiences and prototype them in working code. Case studies: Seeded, Meiya Candle Studio, Pacer, and student research at Conviction (YC S25).">
 <meta property="og:title" content="Jad Elayan">
-<meta property="og:description" content="Product designer and builder at UC Irvine. Case studies: Conviction (YC S25), Meiya Candle Studio, Seeded.">
+<meta property="og:description" content="Design technologist at UC Irvine. Case studies: Seeded, Meiya Candle Studio, Pacer, and student research at Conviction (YC S25).">
 <meta property="og:image" content="assets/img/jad-portrait.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -314,6 +314,54 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   .feat { border-radius: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .chart .ln { stroke-dashoffset: 0; } }
+/* case-study building blocks (who, iterations, assumptions, before/after, placeholders) */
+.k { font: 600 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.who > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 10px; align-content: start; }
+.who p { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.iter { display: grid; gap: 12px; }
+.iter h5 { margin: 10px 0 0; font: 800 19px/1.2 var(--display); letter-spacing: -0.015em; }
+.iter h5:first-child { margin-top: 0; }
+.iter-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.it { border-radius: 18px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.it p { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.it.first { background: #f4efe4; border: 1px dashed #d7cdb6; }
+.it.mid { background: var(--soft); }
+.it.final { background: var(--ink); color: #fff; }
+.it.final .k { color: var(--ball); }
+.it.final p { color: rgba(255,255,255,.85); }
+.it-arrow { align-self: center; font: 900 24px/1 var(--display); color: var(--clay); }
+.assume { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.as { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; gap: 14px; align-content: start; }
+.as dl { margin: 0; display: grid; gap: 6px; }
+.as dt { font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.as dt:first-child { margin-top: 0; }
+.as dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.verdict { justify-self: start; font: 700 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; }
+.verdict.ok { background: #e4efe2; color: #3f6a3b; }
+.verdict.no { background: #f9e1d7; color: #a4431f; }
+.verdict.mid { background: #f3ecd9; color: #7d6522; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.shots figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+.shots img { width: 100%; border-radius: 10px; background: var(--soft); }
+.shots .k.after { color: var(--clay); }
+.shots figcaption { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.decs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.concept-tag { justify-self: start; font: 700 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #0b1130; background: #f6c07a; padding: 7px 10px; border-radius: 999px; }
+/* placeholders: clearly marked spots only Jad can fill */
+.todo { border: 2px dashed #e7743a; background: #fff6ee; color: #8a3b14; border-radius: 14px; padding: 14px 18px; font-size: 15.5px; line-height: 1.5; }
+.todo b { display: block; font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #c2582a; margin-bottom: 6px; }
+.todo.img { min-height: 110px; display: grid; align-content: center; text-align: center; }
+.todo.inline { display: inline-block; padding: 8px 12px; font-size: 14px; }
+.todo.inline b { margin-bottom: 4px; }
+@media (max-width: 960px) {
+  .iter-row { grid-template-columns: minmax(0, 1fr); }
+  .it-arrow { transform: rotate(90deg); justify-self: center; }
+  .assume, .who, .shots { grid-template-columns: minmax(0, 1fr); }
+  .decs.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .decs.four { grid-template-columns: minmax(0, 1fr); } }
+
 
 /* tennis intro */
 .intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: hidden; }
@@ -404,7 +452,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
 
 <main class="wrap" id="top">
   <section class="hero" aria-label="Intro">
-    <div class="label title-line"><img class="av" src="assets/img/jad-avatar.webp" alt="" width="28" height="28"><span>Product designer &amp; builder</span><span class="sep">·</span><span>Product &amp; Engineering Intern, Conviction (YC S25)</span><span class="sep">·</span><span>UC Irvine</span></div>
+    <div class="label title-line"><img class="av" src="assets/img/jad-avatar.webp" alt="" width="28" height="28"><span>Design technologist</span><span class="sep">·</span><span>Growth Intern &amp; Campus Ambassador, Conviction (YC S25)</span><span class="sep">·</span><span>UC Irvine</span></div>
     <div class="name-row">
       <h1>Jad Elayan.</h1>
       <div class="doodles" aria-hidden="true">
@@ -412,7 +460,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
         <button class="tball" id="tball" aria-label="Tennis ball. Tap it."><svg viewBox="-30 -30 60 60" width="52" height="52"><circle r="28" fill="#d4e157"/><path d="M-21 -17 C -6 -6, -6 6, -21 17 M21 -17 C 6 -6, 6 6, 21 17" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></button>
       </div>
     </div>
-    <p class="lede">I design products people can trust with real decisions, and I build what I design. I start with the people using it, prototype in Figma and with AI tools like Claude, then ship and measure.</p>
+    <p class="lede">I design experiences and prototype them in working code to find out what works. I start with the people who will use it, build something real they can try, and test my assumptions against what they actually do.</p>
     <div class="links">
       <a class="btn dark" href="#work">Read case studies ↓</a>
       <a class="btn" href="https://www.linkedin.com/in/jad-elayan/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -433,26 +481,309 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
 
   <div class="sec-head" id="work">
     <h2>Case studies</h2>
-    <p>How I go from a messy problem to a shipped product: research, decisions, results.</p>
+    <p>Each one follows the same path: the problem, who it's for, my process, the iterations, the final design, and the assumptions I tested.</p>
   </div>
-  <nav class="index" aria-label="Case studies and projects">
-    <a href="#conviction"><i style="background:#121c45"></i>Conviction</a>
-    <a href="#meiya"><i style="background:var(--clay)"></i>Meiya rebrand</a>
-    <a href="#seeded"><i style="background:var(--sage)"></i>Seeded onboarding</a>
+  <nav class="index" aria-label="Case studies">
+    <a href="#seeded"><i style="background:var(--sage)"></i>01 · Seeded</a>
+    <a href="#meiya"><i style="background:var(--clay)"></i>02 · Meiya rebrand</a>
+    <a href="#pacer"><i style="background:var(--sea)"></i>03 · Pacer prototype</a>
+    <a href="#conviction"><i style="background:#121c45"></i>04 · Conviction research</a>
     <a href="#more"><i style="background:var(--sand)"></i>More work</a>
   </nav>
 
-  <!-- CASE STUDY 01 · CONVICTION -->
-  <article class="cs first" id="conviction">
+  <!-- CASE STUDY 01 · SEEDED -->
+  <article class="cs first" id="seeded">
+    <div class="cs-head">
+      <div>
+        <div class="label"><i style="background:var(--sage)"></i>Case study 01 · Onboarding and matching for first-time job seekers</div>
+        <h3>Designing an onboarding flow that every user finished.</h3>
+        <p class="sum">Seeded matches students who have no experience with internships and research roles at their level. I designed it, prototyped it in working code and shipped it solo, from the first sketch to paying users.</p>
+      </div>
+      <div class="acts"><a class="btn dark" href="https://seeded.careers" target="_blank" rel="noopener">seeded.careers ↗</a></div>
+    </div>
+
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Solo designer and engineer</dd></div>
+      <div><dt>Research</dt><dd>My own search, plus teardowns of LinkedIn, Indeed, Greenhouse</dd></div>
+      <div><dt>Timeline</dt><dd>Sep to Nov 2026</dd></div>
+      <div><dt>Built with</dt><dd>Next.js, Supabase, Stripe, PostHog, Claude</dd></div>
+    </dl>
+
+    <div class="blk">
+      <h4>The problem</h4>
+      <p>Entry-level listings routinely ask for prior experience, and general job boards rank a first-time applicant in the same pool as career switchers and overqualified candidates. The first screen is usually <b>a blank résumé box</b>, which is exactly where a student with a thin résumé gives up.</p>
+    </div>
+
+    <div class="blk">
+      <h4>Who it's for</h4>
+      <div class="who">
+        <div><span class="k">The customer</span><p>Students and recent grads with real potential but a thin résumé: no internships yet, maybe coursework, projects or club leadership.</p></div>
+        <div><span class="k">Their unmet need</span><p>A way to show what they've actually done, and a short list of roles they can realistically win, with an obvious next step.</p></div>
+      </div>
+      <p class="note">Where this came from: my own internship search, where I hit this wall, pressure-tested against how LinkedIn, Indeed and Greenhouse rank and filter entry-level candidates. It wasn't formal user research.</p>
+    </div>
+
+    <div class="blk">
+      <h4>My process</h4>
+      <ol class="steps">
+        <li><b>Live it, tear it down</b><span>I hit the problem in my own search, then tore down how the big job boards treat first-time applicants.</span></li>
+        <li><b>Reframe it</b><span>The problem isn't a lack of listings. It's matching: seed each student like a tournament bracket, against roles they can win.</span></li>
+        <li><b>Prototype in code</b><span>I built the intake, the tiers and the matching as a working Next.js app with Claude, and put it in front of real students.</span></li>
+        <li><b>Measure and cut</b><span>I tracked the signup-to-paid funnel in PostHog, then fixed or paused what the data said wasn't working.</span></li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <h4>Iterations</h4>
+      <div class="iter">
+        <h5>Intake</h5>
+        <div class="iter-row">
+          <div class="it first"><span class="k">First</span><p>The default pattern every job board uses: a "list your experience" box.</p><div class="todo img"><b>Placeholder</b>Your first sketch or flow of the intake.</div></div>
+          <div class="it-arrow" aria-hidden="true">→</div>
+          <div class="it mid"><span class="k">What I changed</span><p>Most freshmen and sophomores read "list your experience" as "I have nothing." I broke it into one supportive question at a time, like "Have you had a job or real responsibility?"</p></div>
+          <div class="it-arrow" aria-hidden="true">→</div>
+          <div class="it final"><span class="k">Final</span><p>Experience Excavation: five fixed questions plus 0 to 3 AI follow-ups. Each answer is scored against an evidence rubric before it becomes a résumé bullet, with no invented metrics.</p></div>
+        </div>
+        <h5>Matching</h5>
+        <div class="iter-row">
+          <div class="it first"><span class="k">First</span><p>A single match score, like "87% match".</p><div class="todo img"><b>Placeholder</b>Your early sketch or screenshot of the score-only version.</div></div>
+          <div class="it-arrow" aria-hidden="true">→</div>
+          <div class="it mid"><span class="k">What I changed</span><p>An 87% at a company that only hires interns with two prior internships is a different match than an 87% at a 15-person startup. A number alone doesn't say what to do.</p></div>
+          <div class="it-arrow" aria-hidden="true">→</div>
+          <div class="it final"><span class="k">Final</span><p>Every match sits in a tier: Reach, Target, Realistic or Foundational, with the score as detail. Most applications go to Target, with one or two Reach roles on top.</p></div>
+        </div>
+        <h5>Research matching</h5>
+        <div class="iter-row">
+          <div class="it first"><span class="k">First</span><p>Live web search for faculty labs ran inside the same request as internship scoring, sharing one roughly 55-second budget.</p></div>
+          <div class="it-arrow" aria-hidden="true">→</div>
+          <div class="it mid"><span class="k">What I changed</span><p>I split it into its own route, cut the searches from 7 to 3 to 2 to 1, and gave the model an exact search query.</p></div>
+          <div class="it-arrow" aria-hidden="true">→</div>
+          <div class="it final"><span class="k">Final</span><p>Paused. It still cost about $0.20 per attempt and failed almost every time, so the app now says plainly that the feature is paused.</p><div class="todo img"><b>Placeholder</b>Screenshot of the "temporarily paused" message in the app.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h4>Final design</h4>
+      <div class="viewer" data-media='[
+        {"i":"assets/img/seeded-jobs.webp","c":"Matches sorted into tiers, with why each one fits","light":1},
+        {"v":"assets/video/seeded-trailer.mp4","p":"assets/video/seeded-trailer-poster.jpg","c":"Trailer: intake, scoring and tiers","audio":1},
+        {"i":"assets/img/seeded-intake.webp","c":"Experience Excavation: one question at a time","light":1},
+        {"v":"assets/video/seeded.mp4","p":"assets/video/seeded-poster.jpg","c":"seeded.careers"},
+        {"i":"assets/img/seeded-hero.webp","c":"Landing page","light":1}]'></div>
+      <div class="decs">
+        <div class="dec"><b>A conversation, not a form.</b><p>One question at a time finds experience students didn't know counted.</p></div>
+        <div class="dec"><b>Tiers, not a score.</b><p>The next step is obvious: apply where you can win.</p></div>
+        <div class="dec"><b>Real or nothing.</b><p>I removed every placeholder listing and designed honest empty states instead. Free accounts get one real, ranked match a day.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h4>Assumptions I tested</h4>
+      <div class="assume">
+        <div class="as"><span class="verdict ok">Held up</span>
+          <dl><dt>I believed</dt><dd>A conversational intake would get students to finish, even though it's slower than a form.</dd>
+          <dt>How I tested it</dt><dd>Shipped it to real signups and tracked completion in PostHog.</dd>
+          <dt>What happened</dt><dd>12 of 12 signups finished it. A small sample, but it was the design bet I was least sure about.</dd></dl></div>
+        <div class="as"><span class="verdict mid">Early signal</span>
+          <dl><dt>I believed</dt><dd>One real match a day for free would make students want the full board.</dd>
+          <dt>How I tested it</dt><dd>Launched a paid plan behind the full board.</dd>
+          <dt>What happened</dt><dd>3 of 12 signups paid. Real money, but too few users to call it a conversion rate.</dd></dl></div>
+        <div class="as"><span class="verdict no">Wrong</span>
+          <dl><dt>I believed</dt><dd>Live AI web search for research labs could run inside a normal request.</dd>
+          <dt>How I tested it</dt><dd>Ran it in production, then split it out and cut the search count four times.</dd>
+          <dt>What happened</dt><dd>It still failed almost every time. The real limit was the hosting's 60-second function cap, not the number of searches. I paused it.</dd></dl></div>
+        <div class="as"><span class="verdict no">Wrong</span>
+          <dl><dt>I believed</dt><dd>The tier classifier's fallback rules would place roles fairly.</dd>
+          <dt>How I tested it</dt><dd>Ran it on real postings and looked at where they landed.</dd>
+          <dt>What happened</dt><dd>The fallback was sorting almost everything into the most competitive tier. Fixing it took several correction passes.</dd></dl></div>
+      </div>
+      <div class="todo"><b>Placeholder</b>Anything you heard from students after launch: feedback, a quote, or something that surprised you.</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>12 / 12</b><span>users finished the AI intake</span></div>
+      <div class="stat"><b>3</b><span>paying subscribers out of 12 signups</span></div>
+      <div class="stat"><b>1×</b><span>each job is scored by Claude once and cached, which cut AI cost</span></div>
+      <div class="stat"><b>Paused</b><span>research matching, once the data showed it failed almost every time</span></div>
+    </div>
+  </article>
+
+  <!-- CASE STUDY 02 · MEIYA -->
+  <article class="cs" id="meiya">
+    <div class="cs-head">
+      <div>
+        <div class="label"><i style="background:var(--clay)"></i>Case study 02 · Brand, packaging and e-commerce design</div>
+        <h3>Rebranding a candle company so it stops looking like every other candle.</h3>
+        <p class="sum">Meiya Candle Studio is a premium candle brand inspired by Japanese ukiyo-e woodblock art. I co-founded it and lead all design: identity, labels, packaging and the Shopify store.</p>
+      </div>
+      <div class="acts"><a class="btn dark" href="https://meiyacandlestudio.com" target="_blank" rel="noopener">Shop Meiya ↗</a></div>
+    </div>
+
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Co-founder, head of design</dd></div>
+      <div><dt>Team</dt><dd>3 co-founders; I own brand and design</dd></div>
+      <div><dt>Timeline</dt><dd>2025 to now</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Adobe, Shopify, PostHog</dd></div>
+    </dl>
+
+    <div class="blk">
+      <h4>The problem</h4>
+      <p>Our first labels looked like <b>any minimalist candle on the shelf</b>, and the storefront was a busy cream-and-gold layout. Nothing told a shopper why Meiya was different, or why it was worth $24.99.</p>
+    </div>
+
+    <div class="blk">
+      <h4>Who it's for</h4>
+      <div class="who">
+        <div><span class="k">The customer</span><p>Design-conscious buyers, roughly 18 to 28, who follow premium brands and love things like matcha, boba and jasmine tea. They want a candle that doubles as decor, not just a scent.</p></div>
+        <div><span class="k">Their unmet need</span><p>The quiet-luxury look of brands like Le Labo, at a price they can actually pay. No candle brand offered that elevated, Asian-inspired feel around $25.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h4>My process</h4>
+      <ol class="steps">
+        <li><b>Study the shelf</b><span>Le Labo shaped the direction but is priced out of reach, so I set Meiya at $24.99: premium, but accessible.</span></li>
+        <li><b>Ship v1</b><span>Home-printed labels on a real product, sold to real customers.</span></li>
+        <li><b>Listen to people holding it</b><span>Feedback from friends and early customers told me v1 wasn't landing.</span></li>
+        <li><b>Rebuild, not tweak</b><span>A full rebrand around ukiyo-e art, then a storefront redesign to match.</span></li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <h4>The feedback that drove the rebrand</h4>
+      <p>Feedback from friends and early customers, <b>people actually holding the product</b>, confirmed that v1 wasn't landing. Looking at it again, the monospace, information-first layout could have belonged to almost any minimalist candle, and it borrowed Le Labo's minimalism too literally. The problem was fundamental, so I did a full redesign instead of small tweaks.</p>
+      <div class="todo"><b>Placeholder</b>The specific comments you heard, in their words, and roughly how many people said it.</div>
+    </div>
+
+    <div class="blk">
+      <h4>Iterations · before and after</h4>
+      <div class="shots">
+        <figure><span class="k">Before · v1 label</span><img loading="lazy" src="assets/img/meiya-label-v1.webp" alt="Version 1 label: plain monospace text in boxes"><figcaption>Monospace, information first. It could belong to any brand.</figcaption></figure>
+        <figure><span class="k after">After · v2 label</span><img loading="lazy" src="assets/img/meiya-label-v2.webp" alt="Version 2 label: ukiyo-e scene with a serif title"><figcaption>One ukiyo-e scene per scent and a crafted serif, inside one system that scales to new scents.</figcaption></figure>
+        <figure><span class="k">Before · storefront</span><img loading="lazy" src="assets/img/meiya-store-before.webp" alt="Original storefront: cream background, red sale bar, rotating hero art"><figcaption>Cream, gold and red, with a rotating hero and many products competing on every screen.</figcaption></figure>
+        <figure><span class="k after">After · storefront</span><img loading="lazy" src="assets/img/meiya-store-after.webp" alt="Redesigned storefront: one candle over ink-wash art"><figcaption>Ink and paper: one fixed hero candle over ink-wash art, and a gallery that shows one candle at a time.</figcaption></figure>
+      </div>
+      <div class="todo img wide"><b>Placeholder</b>Any early sketches or label drafts between v1 and v2.</div>
+    </div>
+
+    <div class="blk">
+      <h4>Final design</h4>
+      <div class="viewer" data-media='[
+        {"v":"assets/video/meiya.mp4","p":"assets/video/meiya-poster.jpg","c":"meiyacandlestudio.com today"},
+        {"i":"assets/img/meiya-lineup.webp","c":"The Core Collection","light":1},
+        {"i":"assets/img/meiya-window.webp","c":"The collection in natural light"},
+        {"i":"assets/img/meiya-in-hand.webp","c":"Asian Plum & Green Tea"},
+        {"i":"assets/img/meiya-core.webp","c":"Core Collection poster","light":1},
+        {"i":"assets/img/meiya-bundle.webp","c":"The $80 bundle","light":1}]'></div>
+      <div class="products">
+        <a class="product" href="https://meiyacandlestudio.com/products/yuzu-sweet-orange" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-yuzu.webp" alt="Yuzu and Sweet Orange candle"><b>Yuzu &amp; Sweet Orange</b><span>No. 01 · $24.99</span></a>
+        <a class="product" href="https://meiyacandlestudio.com/products/jasmine-white-tea-no-05" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-jasmine.webp" alt="Jasmine and White Tea candle"><b>Jasmine &amp; White Tea</b><span>No. 02 · $24.99</span></a>
+        <a class="product" href="https://meiyacandlestudio.com/products/mandarin-osmanthus-no-03" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-mandarin.webp" alt="Mandarin and Osmanthus candle"><b>Mandarin &amp; Osmanthus</b><span>No. 03 · $24.99</span></a>
+        <a class="product" href="https://meiyacandlestudio.com/products/asian-plum-green-tea-no-04" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-plum.webp" alt="Asian Plum and Green Tea candle"><b>Asian Plum &amp; Green Tea</b><span>No. 04 · $24.99</span></a>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h4>Assumptions I tested</h4>
+      <div class="assume">
+        <div class="as"><span class="verdict no">Wrong</span>
+          <dl><dt>I believed</dt><dd>Following Le Labo's minimalism closely would make Meiya read as premium.</dd>
+          <dt>How I tested it</dt><dd>Shipped v1 labels and listened to people holding the product.</dd>
+          <dt>What happened</dt><dd>It read as generic, so I rebuilt the identity instead of tweaking it.</dd></dl></div>
+        <div class="as"><span class="verdict ok">Held up</span>
+          <dl><dt>I believed</dt><dd>Art on every label would make the candle decor, not just a scent.</dd>
+          <dt>How I tested it</dt><dd>v2 labels with one ukiyo-e scene per scent, sold to real customers.</dd>
+          <dt>What happened</dt><dd>Customers started choosing decor for their space as much as a scent.</dd></dl></div>
+        <div class="as"><span class="verdict mid">Not yet measured</span>
+          <dl><dt>I believed</dt><dd>A calm store with one candle per screen would do better than a busy grid.</dd>
+          <dt>How I tested it</dt><dd>Shipped the redesign.</dd>
+          <dt>What happened</dt><dd><span class="todo inline"><b>Placeholder</b>Before and after numbers for the redesign, if you have them.</span></dd></dl></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>~$2,600</b><span>total revenue, including $1,095 online across 24 orders</span></div>
+      <div class="stat"><b>1,458</b><span>store sessions</span></div>
+      <div class="stat"><b>1.65%</b><span>online conversion rate</span></div>
+      <div class="stat ph-stat"><b><span class="phn"><img class="ph" src="assets/img/posthog.svg" alt="" width="30" height="16">PostHog</span></b><span>featured us as a student success story and ran my storefront redesign post as a LinkedIn ad</span></div>
+    </div>
+  </article>
+
+  <!-- CASE STUDY 03 · PACER -->
+  <article class="cs" id="pacer">
+    <div class="cs-head">
+      <div>
+        <div class="label"><i style="background:var(--sea)"></i>Case study 03 · Coded prototype · Team project</div>
+        <h3>Prototyping a classroom where getting unstuck doesn't mean raising your hand.</h3>
+        <p class="sum">Pacer is a live classroom tool my team of three built at a UC Irvine hackathon sponsored by OpenAI Codex, where it won 1st place. Teachers present on a live board, and each student can privately ask about any step.</p>
+      </div>
+      <div class="acts"><a class="btn dark" href="https://pacer-demo.vercel.app" target="_blank" rel="noopener">Try Pacer ↗</a></div>
+    </div>
+
+    <dl class="meta">
+      <div><dt>My role</dt><dd><span class="todo inline"><b>Placeholder</b>What you designed or built on the team</span></dd></div>
+      <div><dt>Team</dt><dd>3 builders</dd></div>
+      <div><dt>Event</dt><dd>UCI hackathon, sponsored by OpenAI Codex</dd></div>
+      <div><dt>Result</dt><dd>1st place · selected for the OpenAI Student Collective Showcase</dd></div>
+    </dl>
+
+    <div class="blk">
+      <h4>The problem</h4>
+      <p>In one lesson, every student moves at a different pace. Asking about one confusing step means stopping the class in front of everyone, and <b>the teacher can't easily see who is stuck</b> or where.</p>
+    </div>
+
+    <div class="blk">
+      <h4>Who it's for</h4>
+      <div class="who">
+        <div><span class="k">Students</span><p>Following one shared lesson on their own screens. They need help on the exact step they're stuck on, privately.</p></div>
+        <div><span class="k">Teachers</span><p>Presenting live. They need to see where the class is stuck without singling anyone out.</p></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h4>Prototype decisions</h4>
+      <div class="decs four">
+        <div class="dec"><b>Join in seconds.</b><p>Students join with a 6-digit code or QR. No install, no account.</p></div>
+        <div class="dec"><b>Ask about the exact step.</b><p>A student asks about one line on the board. The answer is labeled "Extra explanation from AI, not from your teacher."</p></div>
+        <div class="dec"><b>Anonymous, aggregated.</b><p>Teachers see counts like "Need help", never individual questions. Groups under 3 students are hidden to protect privacy.</p></div>
+        <div class="dec"><b>Teacher stays in control.</b><p>When the teacher asks the class a question, they can pause student AI so it doesn't give the answer away.</p></div>
+      </div>
+      <div class="todo"><b>Placeholder</b>How the team worked during the hackathon, and which of these decisions you drove.</div>
+    </div>
+
+    <div class="blk">
+      <h4>The prototype</h4>
+      <div class="viewer" data-media='[
+        {"v":"assets/video/pacer-trailer.mp4","p":"assets/video/pacer-trailer-poster.jpg","c":"Trailer","audio":1},
+        {"i":"assets/img/pacer-landing.webp","c":"Live board with step-by-step help","light":1},
+        {"i":"assets/img/pacer-award.webp","c":"1st place: Pacer"}]'></div>
+    </div>
+
+    <div class="blk">
+      <h4>What we learned in the demo</h4>
+      <div class="todo"><b>Placeholder</b>What judges, teachers or classmates said, what broke or surprised you during the demo, and what you would change next.</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>1st place</b><span>UC Irvine hackathon sponsored by OpenAI Codex</span></div>
+      <div class="stat"><b>Showcase</b><span>selected to present at the OpenAI Student Collective Showcase</span></div>
+      <div class="stat"><b>0</b><span>installs or accounts needed for a student to join</span></div>
+    </div>
+  </article>
+
+  <!-- CASE STUDY 04 · CONVICTION (user research) -->
+  <article class="cs" id="conviction">
     <div class="feat reveal">
       <div class="feat-copy">
-        <div class="badge"><span class="pulse"></span>Featured · Case study 01 · In progress</div>
+        <div class="badge"><span class="pulse"></span>Case study 04 · User research · In progress</div>
         <div class="feat-brand"><svg viewBox="0 0 48 32" width="34" height="23" aria-hidden="true"><path d="M4 22 A20 20 0 0 1 44 22 Z" fill="#fff"/><rect x="4" y="25" width="40" height="4" rx="2" fill="#fff"/></svg><span>conviction</span><em>YC S25</em></div>
-        <h3>Making AI trading strategies something people can trust.</h3>
-        <p class="feat-sum">Conviction turns a plain-English trade idea into a backtested, automated trading strategy. I work across product and engineering: the web experience, usability, and the backend. As Campus Ambassador at UC Irvine, I also put the product in front of students every week.</p>
+        <h3>Listening to students try AI trading for the first time.</h3>
+        <p class="feat-sum">Conviction turns a plain-English trade idea into a backtested trading strategy. I'm a Growth Intern (Remote) and Campus Ambassador at UC Irvine. I run campus workshops and paper-trading competitions, make marketing videos, post about 7 times a week, and send the team a weekly report on what students struggle with. I don't work on Conviction's product design or backend.</p>
         <div class="acts"><a class="btn lime" href="https://convictiontrade.ai" target="_blank" rel="noopener">convictiontrade.ai ↗</a></div>
       </div>
-      <figure class="mock" aria-label="Concept sketch of the idea to rules to backtest flow">
+      <figure class="mock" aria-label="My concept sketch of the idea to rules to backtest flow, not Conviction's product">
+        <div class="concept-tag">My concept · not Conviction's product</div>
         <div class="mock-bar"><i></i><i></i><i></i><span>New strategy</span></div>
         <div class="m-you"><span class="m-who">You</span>Buy QQQ when RSI drops below 30. Sell when it's back above 55.</div>
         <div class="m-card m-rules">
@@ -480,14 +811,51 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
           </div>
         </div>
         <div class="m-acts"><button type="button" tabindex="-1">Paper trade first</button><button type="button" class="ghost" tabindex="-1">Edit rules</button></div>
-        <figcaption>My concept sketch of the idea → rules → backtest flow, with sample data. Not Conviction's production UI.</figcaption>
+        <figcaption>My own concept sketch of a clearer idea → rules → backtest step, with made-up sample data. It is not Conviction's product or UI.</figcaption>
       </figure>
     </div>
 
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Growth Intern (Remote), Campus Ambassador</dd></div>
+      <div><dt>Focus</dt><dd>Student workshops, competitions, feedback reports, content</dd></div>
+      <div><dt>Company</dt><dd>Y Combinator S25, fintech</dd></div>
+      <div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div>
+    </dl>
 
     <div class="blk">
-      <h4>The product today</h4>
-      <p class="note">Real screens from Conviction's live app, from my own account in paper-trading mode.</p>
+      <h4>Where my research comes from</h4>
+      <ol class="steps">
+        <li><b>Campus workshops</b><span>I run workshops at UC Irvine, where I see students try the product in person.</span></li>
+        <li><b>Paper-trading competitions</b><span>Students compete with strategies on simulated money, so I see how they actually use it without risk.</span></li>
+        <li><b>Content</b><span>I make marketing videos and post about 7 times a week across X, Instagram and TikTok.</span></li>
+        <li><b>Weekly report</b><span>Every week I send the team a student-feedback report from what I've seen and heard.</span></li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <h4>What students struggled with</h4>
+      <div class="todo"><b>Placeholder</b>Two to four things students struggled with in your workshops or competitions, in your words or theirs.</div>
+    </div>
+
+    <div class="blk">
+      <h4>What I reported to the team</h4>
+      <div class="todo"><b>Placeholder</b>An example from one of your weekly reports, and what the team did with it, if anything.</div>
+    </div>
+
+    <div class="blk">
+      <h4>My concept: ideas behind the sketch</h4>
+      <p class="note">These are my own design ideas, shown in the concept sketch above. They are not Conviction's roadmap.</p>
+      <div class="decs">
+        <div class="dec"><b>Show what the AI understood.</b><p>Before anything runs, read the strategy back as plain rules a person can check, and point out what's missing, like a stop-loss.</p></div>
+        <div class="dec"><b>Put risk next to reward.</b><p>Show the backtest's return and its worst drawdown side by side.</p></div>
+        <div class="dec"><b>Practice before money.</b><p>Make paper trading the obvious next step, so beginners see how a strategy behaves without losing anything.</p></div>
+      </div>
+      <div class="todo"><b>Placeholder</b>Which student struggle each idea responds to, once you've filled in the section above.</div>
+    </div>
+
+    <div class="blk">
+      <h4>The product students use</h4>
+      <p class="note">Real screens from Conviction's live app, from my own account in paper-trading mode. These are Conviction's designs, not mine.</p>
       <div class="viewer" data-media='[
         {"i":"assets/img/conv-feed.webp","c":"Feed: ready-made strategies written in plain English","light":1},
         {"i":"assets/img/conv-rules.webp","c":"Every strategy reads back as entry and exit rules before it runs","light":1},
@@ -498,158 +866,19 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
         {"i":"assets/img/conv-feed-ideas.webp","c":"Ideas across stocks, crypto, options and prediction markets","light":1}]'></div>
     </div>
 
-    <dl class="meta">
-      <div><dt>Role</dt><dd>Product &amp; Engineering Intern, Campus Ambassador</dd></div>
-      <div><dt>Focus</dt><dd>Web UX, usability, backend, student growth</dd></div>
-      <div><dt>Company</dt><dd>Y Combinator S25, fintech</dd></div>
-      <div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div>
-    </dl>
-
-    <div class="blk">
-      <h4>The challenge</h4>
-      <p>Trading is high-stakes, and AI adds a new kind of doubt: <b>did it actually understand me?</b> A first-time investor has to go from an idea in their head to a strategy they understand, test it on past data, and only then risk real money. Every screen in that path has to earn trust.</p>
-    </div>
-
-    <div class="blk">
-      <h4>How I work on it</h4>
-      <ol class="steps">
-        <li><b>Use it like a user</b><span>I build and backtest new strategies every week, so I run into the same friction a new trader does.</span></li>
-        <li><b>Listen at scale</b><span>I run campus workshops and paper-trading competitions, then send the team a weekly report with student feedback.</span></li>
-        <li><b>Design the fix</b><span>I turn that feedback into clearer flows and better usability on the web product.</span></li>
-        <li><b>Ship it</b><span>I work on the backend too, so improvements make it into the product instead of staying in a mockup.</span></li>
-      </ol>
-    </div>
-
-    <div class="blk">
-      <h4>Design principles I bring to it</h4>
-      <div class="decs">
-        <div class="dec"><b>Show what the AI understood.</b><p>Before anything runs, the strategy should read back as plain rules a person can check, and point out what's missing, like a stop-loss.</p></div>
-        <div class="dec"><b>Put risk next to reward.</b><p>A backtest that shows return without drawdown is marketing, not information. Both numbers belong side by side.</p></div>
-        <div class="dec"><b>Practice before money.</b><p>Paper trading lets a beginner learn how a strategy behaves without losing anything, so it should be the obvious next step.</p></div>
-      </div>
-    </div>
-
     <div class="stats">
-      <div class="stat"><b>Weekly</b><span>product feedback report from student users</span></div>
-      <div class="stat"><b>7 / week</b><span>posts across X, Instagram and TikTok showing real strategies</span></div>
-      <div class="stat"><b>Every week</b><span>new strategies built and backtested in the product</span></div>
-    </div>
-  </article>
-
-  <!-- CASE STUDY 02 · MEIYA -->
-  <article class="cs" id="meiya">
-    <div class="cs-head">
-      <div>
-        <div class="label"><i style="background:var(--clay)"></i>Case study 02 · Brand, packaging and e-commerce design</div>
-        <h3>Rebranding a candle company so it stops looking like every other candle.</h3>
-        <p class="sum">Meiya Candle Studio is a premium candle brand inspired by Japanese ukiyo-e woodblock art. I co-founded it and lead all design: identity, labels, packaging and the Shopify store.</p>
-      </div>
-      <div class="acts"><a class="btn dark" href="https://meiyacandlestudio.com" target="_blank" rel="noopener">Shop Meiya ↗</a></div>
-    </div>
-
-    <dl class="meta">
-      <div><dt>Role</dt><dd>Co-founder, head of design</dd></div>
-      <div><dt>Team</dt><dd>3 co-founders; I own brand and design</dd></div>
-      <div><dt>Timeline</dt><dd>2025 to now</dd></div>
-      <div><dt>Tools</dt><dd>Figma, Adobe, Shopify, PostHog</dd></div>
-    </dl>
-
-    <div class="blk">
-      <h4>The problem</h4>
-      <p>Our first labels looked like <b>any minimalist candle on the shelf</b>, and the storefront was a busy cream-and-gold layout. Nothing told a shopper why Meiya was different, or why it was worth $24.99.</p>
-    </div>
-
-    <div class="ba">
-      <div class="ba-c before"><span class="label">Before · v1</span><b>Generic minimalism</b><p>Plain labels any brand could use. A crowded cream-and-gold store with many products competing on every screen.</p></div>
-      <div class="ba-arrow" aria-hidden="true">→</div>
-      <div class="ba-c after"><span class="label">After · v2</span><b>Ukiyo-e, ink and paper</b><p>One woodblock scene per scent. A calm ink-and-paper store that shows one candle per screen, so each one gets its moment.</p></div>
-    </div>
-
-    <div class="viewer" data-media='[
-      {"v":"assets/video/meiya.mp4","p":"assets/video/meiya-poster.jpg","c":"meiyacandlestudio.com today"},
-      {"i":"assets/img/meiya-lineup.webp","c":"The Core Collection","light":1},
-      {"i":"assets/img/meiya-window.webp","c":"The collection in natural light"},
-      {"i":"assets/img/meiya-in-hand.webp","c":"Asian Plum & Green Tea"},
-      {"i":"assets/img/meiya-core.webp","c":"Core Collection poster","light":1},
-      {"i":"assets/img/meiya-bundle.webp","c":"The $80 bundle","light":1}]'></div>
-
-    <div class="blk">
-      <h4>Key decisions</h4>
-      <div class="decs">
-        <div class="dec"><b>One scene per scent.</b><p>Each label is its own ukiyo-e scene, so the scents read as a collection worth owning together, not as interchangeable jars.</p></div>
-        <div class="dec"><b>One candle per screen.</b><p>The store went from a crowded grid to ink and paper with room to breathe. Fewer choices per screen, clearer story per product.</p></div>
-        <div class="dec"><b>Price for the collection.</b><p>$24.99 a candle, or the Core Collection of four for $80. The bundle gives the art a reason to be collected.</p></div>
-      </div>
-    </div>
-
-    <div class="products">
-      <a class="product" href="https://meiyacandlestudio.com/products/yuzu-sweet-orange" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-yuzu.webp" alt="Yuzu and Sweet Orange candle"><b>Yuzu &amp; Sweet Orange</b><span>No. 01 · $24.99</span></a>
-      <a class="product" href="https://meiyacandlestudio.com/products/jasmine-white-tea-no-05" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-jasmine.webp" alt="Jasmine and White Tea candle"><b>Jasmine &amp; White Tea</b><span>No. 02 · $24.99</span></a>
-      <a class="product" href="https://meiyacandlestudio.com/products/mandarin-osmanthus-no-03" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-mandarin.webp" alt="Mandarin and Osmanthus candle"><b>Mandarin &amp; Osmanthus</b><span>No. 03 · $24.99</span></a>
-      <a class="product" href="https://meiyacandlestudio.com/products/asian-plum-green-tea-no-04" target="_blank" rel="noopener"><img loading="lazy" src="assets/img/meiya-plum.webp" alt="Asian Plum and Green Tea candle"><b>Asian Plum &amp; Green Tea</b><span>No. 04 · $24.99</span></a>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><b>~$2,600</b><span>total revenue, including $1,095 online across 24 orders</span></div>
-      <div class="stat"><b>1,458</b><span>store sessions</span></div>
-      <div class="stat"><b>1.65%</b><span>online conversion rate</span></div>
-      <div class="stat ph-stat"><b><span class="phn"><img class="ph" src="assets/img/posthog.svg" alt="" width="30" height="16">PostHog</span></b><span>featured us as a student success story and ran my storefront redesign post as a LinkedIn ad</span></div>
-    </div>
-  </article>
-
-  <!-- CASE STUDY 03 · SEEDED -->
-  <article class="cs" id="seeded">
-    <div class="cs-head">
-      <div>
-        <div class="label"><i style="background:var(--sage)"></i>Case study 03 · Onboarding and growth design</div>
-        <h3>Designing an onboarding flow that every user finished.</h3>
-        <p class="sum">Seeded matches students who have no experience with their first internships and research roles. I designed and built it solo, from the first sketch to paying users.</p>
-      </div>
-      <div class="acts"><a class="btn dark" href="https://seeded.careers" target="_blank" rel="noopener">seeded.careers ↗</a></div>
-    </div>
-
-    <dl class="meta">
-      <div><dt>Role</dt><dd>Founder, solo designer and engineer</dd></div>
-      <div><dt>Research</dt><dd>UX teardowns of LinkedIn, Indeed, Greenhouse</dd></div>
-      <div><dt>Timeline</dt><dd>Sep to Nov 2026</dd></div>
-      <div><dt>Tools</dt><dd>Next.js, Supabase, Stripe, PostHog, Claude</dd></div>
-    </dl>
-
-    <div class="blk">
-      <h4>The problem</h4>
-      <p>Job boards start with a blank résumé box. For a student with no experience, that box is the moment they give up. And a match score like "62%" doesn't tell them what to actually do next.</p>
-    </div>
-
-    <div class="viewer" data-media='[
-      {"i":"assets/img/seeded-intake.webp","c":"Experience Excavation: one question at a time","light":1},
-      {"i":"assets/img/seeded-jobs.webp","c":"Tiered matches","light":1},
-      {"v":"assets/video/seeded-trailer.mp4","p":"assets/video/seeded-trailer-poster.jpg","c":"Trailer","audio":1},
-      {"v":"assets/video/seeded.mp4","p":"assets/video/seeded-poster.jpg","c":"seeded.careers"},
-      {"i":"assets/img/seeded-hero.webp","c":"Landing page","light":1}]'></div>
-
-    <div class="blk">
-      <h4>Key decisions</h4>
-      <div class="decs">
-        <div class="dec"><b>A conversation, not a form.</b><p>"Experience Excavation" asks one question at a time and finds experience students didn't know counted, scored against an evidence rubric.</p></div>
-        <div class="dec"><b>Tiers, not a score.</b><p>Roles sort into Reach, Target, Realistic and Foundational, so the next step is obvious: apply where you can win.</p></div>
-        <div class="dec"><b>Real or nothing.</b><p>I removed every placeholder listing, even when that meant designing honest empty states, and paused a feature that kept failing.</p></div>
-      </div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><b>12 / 12</b><span>users finished the AI intake, the design bet I was least sure about</span></div>
-      <div class="stat"><b>3</b><span>paying subscribers out of 12 signups</span></div>
-      <div class="stat"><b>1×</b><span>each job is scored by Claude once and cached, which cut AI cost</span></div>
+      <div class="stat"><b>Weekly</b><span>student-feedback report to the Conviction team</span></div>
+      <div class="stat"><b>~7 / week</b><span>posts across X, Instagram and TikTok</span></div>
+      <div class="stat"><b>On campus</b><span>workshops and paper-trading competitions at UC Irvine</span></div>
     </div>
   </article>
 
   <div class="sec-head" id="more">
     <h2>More work</h2>
-    <p>Things I designed and built end to end. Videos play on their own. Tap a thumbnail to see more.</p>
+    <p>Other things I designed and built end to end. Videos play on their own. Tap a thumbnail to see more.</p>
   </div>
   <nav class="index" aria-label="More projects">
     <a href="#agentcity">Agent City</a>
-    <a href="#pacer">Pacer</a>
     <a href="#daedro">Daedro</a>
     <a href="#hollowbound">Hollowbound</a>
   </nav>
@@ -679,32 +908,6 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
         <li><b>Results:</b> Marcus brings back TikTok results and Shopify sales, with estimates marked as estimates.</li>
       </ul>
       <dl class="facts"><dt>Role</dt><dd>Creator and builder</dd><dt>Stack</dt><dd>Node.js, HTML Canvas, ChatGPT, Claude, Metricool, Shopify</dd><dt>Status</dt><dd>In use for Meiya</dd></dl>
-    </div>
-  </article>
-
-  <article class="project" id="pacer">
-    <aside class="hl"><h4>Results</h4><ul>
-      <li><b>1st place</b> at a UCI hackathon sponsored by <b>OpenAI Codex</b></li>
-      <li>Selected to present at the <b>OpenAI Student Collective Showcase</b></li>
-      <li>Students get help on any step <b>without raising a hand</b>, and teachers see who is stuck</li>
-      <li>Join with a <b>6-digit code or QR</b>. No install, no account needed</li>
-    </ul></aside>
-    <div class="p-head">
-      <div><div class="label">Hackathon winner · edtech · AI</div><h3>Pacer</h3>
-      <p class="sum">The classroom, in sync. One shared lesson, with every student moving through it their own way. Teachers write and present live while Pacer explains any step a student asks about.</p></div>
-      <div class="acts"><a class="btn dark" href="https://pacer-demo.vercel.app" target="_blank" rel="noopener">Try Pacer ↗</a></div>
-    </div>
-    <div class="viewer" data-media='[
-      {"v":"assets/video/pacer-trailer.mp4","p":"assets/video/pacer-trailer-poster.jpg","c":"Trailer","audio":1},
-      {"i":"assets/img/pacer-award.webp","c":"1st place: Pacer"},
-      {"i":"assets/img/pacer-landing.webp","c":"Live board with step-by-step help","light":1}]'></div>
-    <div class="p-body">
-      <ul class="built">
-        <li><b>Teacher starts a meeting</b> and gets a code and QR, then teaches from slides or a live board.</li>
-        <li><b>Students join in seconds</b> and follow along on their own screen.</li>
-        <li><b>"Why this step?"</b> explains any line on the board, and the teacher sees how many students are stuck where.</li>
-      </ul>
-      <dl class="facts"><dt>Event</dt><dd>UCI hackathon, sponsored by OpenAI Codex</dd><dt>Result</dt><dd>1st place</dd><dt>Team</dt><dd>3 builders</dd></dl>
     </div>
   </article>
 
@@ -771,8 +974,8 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
   <section class="about">
     <figure class="portrait"><img loading="lazy" src="assets/img/jad-portrait.webp" alt="Jad Elayan" width="800" height="1000"></figure>
     <div class="card bio">
-      <p>I'm a product designer who builds. I work on product and UX at Conviction, a YC fintech startup, lead all design for Meiya Candle Studio, and designed and shipped Seeded on my own.</p>
-      <p>I like work that starts with someone's messy, real problem and ends with a product they actually use. I talk to users, prototype fast, check my numbers, and say plainly when something isn't working yet. I also build AI tools like Agent City and Daedro, so I know what it takes to ship a design.</p>
+      <p>I design experiences and prototype them in working code. I designed and built Seeded on my own, lead all design for Meiya Candle Studio, and was one of three builders on Pacer. At Conviction (YC S25) I'm a Growth Intern and Campus Ambassador: I run workshops and paper-trading competitions and report what students struggle with every week.</p>
+      <p>I like work that starts with someone's messy, real problem and ends with a product they actually use. I talk to users, prototype fast, check my numbers, and say plainly when something isn't working yet. I also build AI tools like Agent City and Daedro, so my prototypes are real enough to test.</p>
     </div>
     <div class="card offclock">
       <div class="label">Off the clock</div>
@@ -784,7 +987,7 @@ footer { color: var(--muted); font-size: 14px; padding: 28px 0 8px; display: fle
     </div>
   </section>
   <section class="contact" id="contact">
-    <h3>Hiring a product designer who ships? Let's talk.</h3>
+    <h3>Want an idea tested in working code? Let's talk.</h3>
     <div>
       <div class="mail"><span id="email">jado.elayan@gmail.com</span><button class="btn" id="copy">Copy email</button></div>
       <div class="row">
